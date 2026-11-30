@@ -1,0 +1,181 @@
+---
+title: "Διάγραμμα κλάσεων v2 (Ε8): μοντέλο + MVC, όπως είναι στο main"
+---
+classDiagram
+    direction LR
+    namespace app {
+        class App {
+            +start(stage)
+        }
+        class AppStartup {
+            +start()
+        }
+        class Launcher
+    }
+    namespace controller {
+        class HomeController {
+            -openEncryption()
+            -openVault()
+            -exit()
+        }
+    }
+    namespace controller_encryption {
+        class TextCryptoController {
+            -encrypt()
+            -decrypt()
+            -swap()
+            -copy()
+            -saveOutput()
+            -generateKey()
+        }
+    }
+    namespace model_cipher {
+        class TextCipher {
+            <<interface>>
+            +getName() String
+            +encrypt(text, key) String
+            +decrypt(text, key) String
+            +validateKey(key)
+            +getKeyHintKey() String
+        }
+        class ClassicalCipher {
+            <<abstract>>
+            +shift(c, n) char
+            #requireText(text)
+        }
+        class CaesarCipher {
+            +apply(text, shift) String
+        }
+        class VigenereCipher {
+            +keyShift(key, j) int
+        }
+        class AesCipher
+        class AesKeyCipher {
+            +toSecretKey(base64) SecretKey
+        }
+        class CipherFactory {
+            +availableAlgorithms() List~String~
+            +create(name) TextCipher
+        }
+        class CryptoException {
+            +getMessageKey() String
+        }
+        class Base64Text {
+            +decode(text)$ byte[]
+        }
+    }
+    namespace model_crypto {
+        class PasswordBox {
+            +seal(data, password) byte[]
+            +open(sealed, password) byte[]
+        }
+        class KeyDerivation {
+            +int ITERATIONS
+            +newSalt() byte[]
+            +derive(password, salt) SecretKey
+        }
+        class AesGcm {
+            +encrypt(data, key, aad) byte[]
+            +decrypt(blob, key, aad) byte[]
+            +newCipher(mode, key, iv, aad) Cipher
+        }
+        class Hex {
+            +encode(bytes)$ String
+            +grouped(bytes)$ String
+        }
+    }
+    namespace model_history {
+        class HistoryService
+        class HistoryRepository
+        class AppModule
+        class HistoryEntry
+        class HistoryFilter
+    }
+    namespace model_io {
+        class AtomicFileWriter
+        class ProgressListener {
+            <<interface>>
+            +onProgress(done, total)
+            +isCancelled() boolean
+        }
+        class FileProcessor {
+            +read(file) byte[]
+            +write(file, data)
+        }
+    }
+    namespace model_key {
+        class KeyManager {
+            +generateAesKey() String
+            +save(key, file)
+            +load(file) String
+        }
+    }
+    namespace model_settings {
+        class Settings
+        class SettingsRepository
+        class AppPaths
+    }
+    namespace view {
+        class AppContext {
+            +getSettings() Settings
+            +getHistory() HistoryService
+            +getI18n() I18n
+            +getNavigator() Navigator
+            +saveSettings()
+        }
+        class Navigator {
+            +show(screen)
+            +back()
+            +home()
+            +reload()
+        }
+        class ControllerFactory {
+            +call(type) Object
+        }
+        class ActionRunner {
+            +run(actionKey, fileName, work, onSuccess)
+        }
+        class TaskRunner
+        class Feedback
+        class I18n
+        class FileFilter
+        class Views
+        class ExitGuard
+        class FileDialogs
+        class Dialogs
+        class Screen
+        class Formats
+        class ThemeManager
+    }
+    TextCipher <|.. ClassicalCipher
+    ClassicalCipher <|-- CaesarCipher
+    ClassicalCipher <|-- VigenereCipher
+    TextCipher <|.. AesCipher
+    TextCipher <|.. AesKeyCipher
+    CipherFactory ..> TextCipher : δημιουργεί
+    AesCipher --> PasswordBox
+    PasswordBox --> KeyDerivation
+    PasswordBox --> AesGcm
+    AesKeyCipher --> AesGcm
+    TextCipher ..> CryptoException : throws
+    App --> AppStartup
+    AppStartup --> AppContext
+    AppStartup --> Navigator
+    Navigator --> ControllerFactory : FXMLLoader
+    ActionRunner --> TaskRunner
+    ActionRunner --> Feedback
+    ActionRunner --> HistoryService
+    Feedback --> I18n
+    AesKeyCipher ..> KeyManager : κλειδί Base64
+    AesCipher ..> Base64Text
+    KeyManager ..> CryptoException
+    ControllerFactory ..> HomeController : δημιουργεί (FXML)
+    ControllerFactory ..> TextCryptoController : δημιουργεί (FXML)
+    HomeController --> AppContext
+    HomeController ..> Screen
+    HomeController ..> ExitGuard
+    TextCryptoController --> AppContext
+    TextCryptoController ..> CipherFactory : Strategy
+    TextCryptoController --> ActionRunner
+    TextCryptoController ..> KeyManager
+    TextCryptoController --> Feedback
