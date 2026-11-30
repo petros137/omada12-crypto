@@ -1,6 +1,7 @@
 package gr.ihu.omada12.crypto.view;
 
 import gr.ihu.omada12.crypto.model.history.AppModule;
+import gr.ihu.omada12.crypto.model.password.CrackTime;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -75,6 +76,7 @@ class BundleConsistencyTest {
         }
         for (AppModule m : AppModule.values()) keys.add(m.getKey());
         for (int i = 0; i <= 4; i++) keys.add("pw.level." + i);
+        for (CrackTime.Unit u : CrackTime.Unit.values()) keys.add("pw.crack." + u.name().toLowerCase(Locale.ROOT));
         List<String> missing = keys.stream().filter(k -> !el.containsKey(k)).collect(Collectors.toList());
         assertTrue(missing.isEmpty(), "Λείπουν κλειδιά: " + missing);
     }
