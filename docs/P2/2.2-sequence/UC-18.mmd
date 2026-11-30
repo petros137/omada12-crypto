@@ -1,0 +1,44 @@
+sequenceDiagram
+    title UC-18 Επαλήθευση ψηφιακής υπογραφής (βήματα της προδιαγραφής 1.5)
+    autonumber
+    actor U as Χρήστης
+    participant C as VerifyController
+    participant R as ActionRunner
+    participant F as SignatureFileCodec
+    participant P as PublicKeyPem
+    participant V as SignatureVerifier
+    participant A as SignatureAlgorithm
+    participant H as FileHasher
+    participant Y as HistoryService
+    U->>C: αρχείο, .sig, δημόσιο κλειδί, «Επαλήθευση» → verify() [βήματα 2–5]
+    alt 5a1 λείπει κάποιο από τα τρία αρχεία
+        C-->>U: «Επιλέξτε πρώτα αρχείο.» → βήμα 2–4
+    else και τα τρία αρχεία επιλεγμένα
+        C->>R: run(null, file, work, onSuccess)
+        R->>F: read(sigFile) [βήμα 6]
+        alt 6a1 το .sig δεν είναι υπογραφή της εφαρμογής
+            F-->>R: CryptoException("error.notSignature") → βήμα 3
+        else έγκυρο .sig
+            F-->>R: SignatureRecord
+            R->>P: importFrom(pubFile)
+            alt 6a1 το κλειδί δεν είναι δημόσιο κλειδί PEM
+                P-->>R: CryptoException("error.notPublicKey") → βήμα 4
+            else έγκυρο κλειδί
+                P-->>R: PublicKey
+                R->>V: verify(file, record, publicKey) [βήμα 7]
+                V->>A: fingerprint(publicKey)
+                V->>H: sha256(file)
+                V->>V: Signature("Ed25519").verify(signature)
+                V-->>R: VerificationResult
+                R->>C: onSuccess → show(result)
+                alt έγκυρη υπογραφή [βήμα 8]
+                    C-->>U: «✔ Έγκυρη υπογραφή» + ημερομηνία + αποτύπωμα κλειδιού (SIG-06)
+                else 8a1 το αρχείο άλλαξε μετά την υπογραφή
+                    C-->>U: «✘ Μη έγκυρη: το αρχείο τροποποιήθηκε ή η υπογραφή δεν αντιστοιχεί στο κλειδί»
+                else 8a2 άλλο ιδιωτικό κλειδί (isKeyMatching() = false)
+                    C-->>U: ίδιο μήνυμα + «το αποτύπωμα του κλειδιού δεν ταιριάζει»
+                end
+                C->>Y: record(SIGNATURE, "action.verify", file, isValid()) [βήμα 9]
+            end
+        end
+    end

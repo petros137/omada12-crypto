@@ -1,0 +1,41 @@
+sequenceDiagram
+    title UC-20 Απόκρυψη μηνύματος σε εικόνα (βήματα της προδιαγραφής 1.5)
+    autonumber
+    actor U as Χρήστης
+    participant C as StegoHideController
+    participant I as ImageFormatPolicy
+    participant S as StegoService
+    participant B as PasswordBox
+    participant F as StegoFrame
+    participant L as LsbCodec
+    participant W as AtomicFileWriter
+    U->>C: επιλογή εικόνας-καλύμματος → loadCover(path) [βήμα 2]
+    C->>I: check(path) [βήμα 3]
+    alt 3a2 μη υποστηριζόμενη μορφή
+        I-->>C: UNSUPPORTED
+        C-->>U: «stego.unsupported» → βήμα 2
+    else PNG / BMP / JPEG
+        opt 3a1 JPEG
+            I-->>C: JPEG_WARNING
+            C-->>U: «η έξοδος θα αποθηκευτεί ως PNG»
+        end
+        C->>S: readImage(path), freeBytes(image, encrypted)
+        C-->>U: «χωράνε έως N bytes» (STG-04)
+        U->>C: μήνυμα (ή 4a2 μικρό αρχείο), προαιρετικά κωδικός [βήμα 4]
+        U->>C: «Απόκρυψη» → hide() [βήμα 5]
+        C->>C: ctx.files().save("stego.saveTitle", "…-stego.png")
+        C->>S: hideText(cover, message, password, target) ή hideFile(…) για 4a2
+        opt 4a1 «Κρυπτογράφηση με κωδικό» (STG-03)
+            S->>B: seal(message, password) → AES-GCM
+        end
+        S->>F: build(kind, payload)
+        S->>L: embed(image, frame) [βήμα 6, LSB]
+        alt 6a1 το μήνυμα δεν χωράει
+            L-->>S: CryptoException("error.stegoTooLarge") → βήμα 4
+        else χωράει
+            S->>I: asPng(target) (5a1 .jpg → .png)
+            S->>W: write(target.png, PNG) (NFR-08)
+            S-->>C: νέο αρχείο .png
+            C-->>U: αρχική και νέα εικόνα δίπλα-δίπλα (STG-05) + μήνυμα επιτυχίας [βήμα 7]
+        end
+    end
