@@ -1,6 +1,6 @@
 # Ιχνηλασιμότητα: απαίτηση → UC → οθόνη → κλάση → test
 
-Ομάδα 12 · Υπεύθυνος: Απόστολος Δαγκλής (Αναλυτής & Ελεγκτής) · ενημέρωση Ε7 (23/11/2026)
+Ομάδα 12 · Υπεύθυνος: Απόστολος Δαγκλής (Αναλυτής & Ελεγκτής) · ενημέρωση Ε8 (30/11/2026)
 
 Κάθε λειτουργική απαίτηση του [1.3](P1/1.3-apaitiseis.md) φαίνεται εδώ μέχρι το test που την ελέγχει.
 Η στήλη «Οθόνη» ακολουθεί το [`othones-UI.md`](P1/othones-UI.md) (UI-xx και καρτέλα).
@@ -19,6 +19,13 @@ BundleConsistencyTest και OfficialTestCasesTest (μόνο TC-01). Οι γρα
 `model/file`, `model/vault`, `model/password`, `model/history`, `model/settings`). Γι' αυτό οι γραμμές VLT-01…VLT-14
 και οι υπόλοιπες μένουν «προγραμματίζεται»· τα tests του θησαυροφυλακίου και το TC-03 μπαίνουν μόλις ανέβει ο κώδικας.
 
+**Έλεγχος 30/11 (Ε8).** Με το PR #13 του Ηλία (24/11) μπήκαν τα `model/history`, `model/settings`, το `view/`
+(Navigator, Screen, I18n, ThemeManager, Dialogs, Feedback, ExitGuard, Views, TaskRunner, ActionRunner, FileDialogs),
+οι HomeController, TextCryptoController και τα `model/io` (AtomicFileWriter, ProgressListener). Μπήκαν και τα tests
+HistoryServiceTest, SettingsRepositoryTest και οι έλεγχοι Screen/AppModule στο BundleConsistencyTest. Λείπουν ακόμη
+τα `model/file`, `model/vault`, `model/password`, `model/signature`, `model/stego`, `model/analysis`, `model/lab`:
+οι γραμμές τους μένουν «προγραμματίζεται».
+
 «χειροκίνητα» = λειτουργία καθαρά διεπαφής· ελέγχεται με το χέρι ή με screenshot (2.6).
 
 
@@ -26,15 +33,15 @@ BundleConsistencyTest και OfficialTestCasesTest (μόνο TC-01). Οι γρα
 
 | ID | Προτ. | UC | Οθόνη | Κλάση | Test |
 |---|---|---|---|---|---|
-| ENC-01 | M | UC-01 | UI-02 Κείμενο | TextCipher, CipherFactory, CaesarCipher, VigenereCipher, AesCipher, AesKeyCipher · προγραμματίζεται (TextCryptoController) | CipherTest, AesCipherTest, CipherFactoryTest, OfficialTestCasesTest (TC-01) |
-| ENC-02 | M | UC-02 | UI-02 Κείμενο | ίδιες με ENC-01 και Base64Text · προγραμματίζεται (TextCryptoController) | CipherTest, AesCipherTest |
+| ENC-01 | M | UC-01 | UI-02 Κείμενο | TextCipher, CipherFactory, CaesarCipher, VigenereCipher, AesCipher, AesKeyCipher, TextCryptoController | CipherTest, AesCipherTest, CipherFactoryTest, OfficialTestCasesTest (TC-01) |
+| ENC-02 | M | UC-02 | UI-02 Κείμενο | ίδιες με ENC-01 και Base64Text, TextCryptoController | CipherTest, AesCipherTest |
 | ENC-03 | M | UC-01 | UI-02 Κείμενο | KeyDerivation, PasswordBox, AesCipher | KeyDerivationTest, AesCipherTest |
 | ENC-04 | M | UC-03 | UI-02 Αρχεία | προγραμματίζεται (FileCryptoService, EncFileHeader, StreamCipherPump, FileCryptoController) | προγραμματίζεται (FileCryptoServiceTest) |
 | ENC-05 | M | UC-04 | UI-02 Αρχεία | προγραμματίζεται (FileCryptoService, AtomicFileWriter) | προγραμματίζεται (FileCryptoServiceTest, OfficialTestCasesTest) |
 | ENC-06 | S | UC-03 | UI-02 Αρχεία | προγραμματίζεται (DropZone, FileSelection, FileDialogs) | χειροκίνητα / screenshot (2.6) |
 | ENC-07 | S | UC-05 | UI-02 PDF | προγραμματίζεται (PdfLocker, PdfController) | προγραμματίζεται (PdfLockerTest) |
 | ENC-08 | S | UC-06 | UI-02 Κείμενο | KeyManager, AesKeyCipher | KeyManagerTest, CipherTest |
-| ENC-09 | S | UC-01 | UI-02 Κείμενο | προγραμματίζεται (Views, TextCryptoController) | χειροκίνητα |
+| ENC-09 | S | UC-01 | UI-02 Κείμενο | Views, TextCryptoController | χειροκίνητα |
 | ENC-10 | S | UC-03 | UI-02 Αρχεία | προγραμματίζεται (ProgressListener, StreamCipherPump, TaskRunner, ActionRunner) | προγραμματίζεται (FileCryptoServiceTest) |
 | ENC-11 | C | UC-03 | UI-02 Αρχεία | προγραμματίζεται (BatchEncryptor, BatchReport) | προγραμματίζεται (BatchEncryptorTest) |
 
@@ -97,16 +104,16 @@ BundleConsistencyTest και OfficialTestCasesTest (μόνο TC-01). Οι γρα
 
 | ID | Προτ. | UC | Οθόνη | Κλάση | Test |
 |---|---|---|---|---|---|
-| APP-01 | M | όλες | UI-01 | προγραμματίζεται (HomeController, Screen, AppModule) | χειροκίνητα / screenshot (2.6) |
-| APP-02 | M | όλες | όλες | προγραμματίζεται (Navigator) | χειροκίνητα |
-| APP-03 | M | όλες (και UC-13) | όλες | προγραμματίζεται (ExitGuard, AppStartup, VaultSession) | προγραμματίζεται (VaultTimingTest) + χειροκίνητα |
-| APP-04 | M | όλες | όλες | CryptoException · προγραμματίζεται (I18n, Feedback) | BundleConsistencyTest |
-| APP-05 | M | όλες (π.χ. UC-12, UC-15) | όλες | προγραμματίζεται (Dialogs) | χειροκίνητα |
-| APP-06 | S | UC-25 | UI-08 Ρυθμίσεις | προγραμματίζεται (I18n, SettingsController) | προγραμματίζεται (BundleConsistencyTest) |
-| APP-07 | S | UC-25 | UI-08 Ρυθμίσεις | προγραμματίζεται (ThemeManager) | προγραμματίζεται (SettingsRepositoryTest) + screenshot (2.6) |
-| APP-08 | S | UC-25 | UI-08 Ρυθμίσεις | προγραμματίζεται (SettingsRepository, Settings) | προγραμματίζεται (SettingsRepositoryTest) |
-| APP-09 | S | UC-26 | UI-08 Ιστορικό | προγραμματίζεται (HistoryService, HistoryRepository, HistoryEntry) | προγραμματίζεται (HistoryServiceTest) |
-| APP-10 | S | UC-26 | UI-08 Ρυθμίσεις; UI-08 Ιστορικό | προγραμματίζεται (HistoryFilter, HistoryService, HistoryController) | προγραμματίζεται (HistoryServiceTest) |
+| APP-01 | M | όλες | UI-01 | HomeController, Screen, AppModule | BundleConsistencyTest (κλειδιά Screen/AppModule) + χειροκίνητα / screenshot (2.6) |
+| APP-02 | M | όλες | όλες | Navigator | χειροκίνητα |
+| APP-03 | M | όλες (και UC-13) | όλες | ExitGuard, AppStartup · προγραμματίζεται (VaultSession) | προγραμματίζεται (VaultTimingTest) + χειροκίνητα |
+| APP-04 | M | όλες | όλες | CryptoException, I18n, Feedback | BundleConsistencyTest |
+| APP-05 | M | όλες (π.χ. UC-12, UC-15) | όλες | Dialogs | χειροκίνητα |
+| APP-06 | S | UC-25 | UI-08 Ρυθμίσεις | I18n · προγραμματίζεται (SettingsController) | BundleConsistencyTest |
+| APP-07 | S | UC-25 | UI-08 Ρυθμίσεις | ThemeManager | SettingsRepositoryTest + screenshot (2.6) |
+| APP-08 | S | UC-25 | UI-08 Ρυθμίσεις | SettingsRepository, Settings | SettingsRepositoryTest |
+| APP-09 | S | UC-26 | UI-08 Ιστορικό | HistoryService, HistoryRepository, HistoryEntry | HistoryServiceTest |
+| APP-10 | S | UC-26 | UI-08 Ρυθμίσεις; UI-08 Ιστορικό | HistoryFilter, HistoryService · προγραμματίζεται (HistoryController) | HistoryServiceTest |
 | APP-11 | S | UC-27 | όλες (κουμπί «?») | προγραμματίζεται (Navigator, Dialogs) | προγραμματίζεται (BundleConsistencyTest) |
 | APP-12 | S | UC-27 | UI-08 Ρυθμίσεις | προγραμματίζεται (TutorialDialog, AppStartup) | προγραμματίζεται (BundleConsistencyTest) + χειροκίνητα |
 
@@ -116,7 +123,7 @@ BundleConsistencyTest και OfficialTestCasesTest (μόνο TC-01). Οι γρα
 |---|---|---|---|
 | NFR-01 | Ασφάλεια | Κλειδί 32 bytes, IV 12 bytes· το ίδιο κείμενο με τον ίδιο κωδικό δίνει διαφορετικό κρυπτοκείμενο σε 2 εκτελέσεις | AesCipherTest, KeyDerivationTest |
 | NFR-02 | Ασφάλεια | Επαναλήψεις = 600.000, salt = 16 bytes, νέο salt σε κάθε κρυπτογράφηση | KeyDerivationTest |
-| NFR-03 | Ασφάλεια | Το αρχείο ιστορικού έχει μόνο 5 πεδία (ημερομηνία, ενότητα, ενέργεια, όνομα αρχείου, αποτέλεσμα)· 0 εμφανίσεις του κωδικού στα αρχεία της εφαρμογής | προγραμματίζεται (HistoryServiceTest) |
+| NFR-03 | Ασφάλεια | Το αρχείο ιστορικού έχει μόνο 5 πεδία (ημερομηνία, ενότητα, ενέργεια, όνομα αρχείου, αποτέλεσμα)· 0 εμφανίσεις του κωδικού στα αρχεία της εφαρμογής | HistoryServiceTest |
 | NFR-04 | Ασφάλεια | Δεν υπάρχει λειτουργία ανάκτησης· η προειδοποίηση εμφανίζεται 1 φορά σε κάθε δημιουργία | χειροκίνητα / screenshot (2.6) |
 | NFR-05 | Αξιοπιστία | Μετά από αποτυχία ή ακύρωση: αρχικό αρχείο ίδιο byte-προς-byte, 0 αρχεία εξόδου | προγραμματίζεται (FileCryptoServiceTest) |
 | NFR-06 | Απόδοση | Χρονομέτρηση: < 1 s για 10.000 χαρακτήρες, < 5 s για 50 MB | προγραμματίζεται (AesCipherTest, FileCryptoServiceTest) |
