@@ -1,5 +1,6 @@
 package gr.ihu.omada12.crypto.view;
 
+import gr.ihu.omada12.crypto.model.history.AppModule;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -26,8 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * TC-58: τα δύο bundles έχουν ακριβώς τα ίδια κλειδιά και ΚΑΘΕ κλειδί που χρησιμοποιείται στον κώδικα
  * ή στα FXML υπάρχει. Έτσι δεν εμφανίζεται ποτέ «σκέτο» κλειδί στην οθόνη.
- * Προσωρινά χωρίς τα δυναμικά κλειδιά των Screen, AppModule (Ε5), CrackTime (Ε7) και TutorialDialog (Ε9):
- * οι κλάσεις αυτές δεν υπάρχουν ακόμη· οι έλεγχοι επιστρέφουν όταν μπουν.
+ * Τα δυναμικά κλειδιά των Screen και AppModule ελέγχονται από 30/11. Προσωρινά χωρίς CrackTime (Ε7) και
+ * TutorialDialog (Ε9): οι κλάσεις αυτές δεν υπάρχουν ακόμη· οι έλεγχοι επιστρέφουν όταν μπουν.
  */
 class BundleConsistencyTest {
     private static final Path RES = Path.of("src/main/resources/gr/ihu/omada12/crypto");
@@ -69,9 +70,14 @@ class BundleConsistencyTest {
         assertTrue(missing.isEmpty(), "Λείπουν κλειδιά: " + missing);
     }
 
-    @Test // κλειδιά που φτιάχνονται δυναμικά (προς το παρόν μόνο τα επίπεδα ισχύος κωδικού)
+    @Test // κλειδιά που φτιάχνονται δυναμικά στον κώδικα (τίτλοι/βοήθεια οθονών, ενότητες, επίπεδα ισχύος)
     void dynamicKeysExist() {
         List<String> keys = new ArrayList<>();
+        for (Screen s : Screen.values()) {
+            keys.add(s.getTitleKey());
+            keys.add(s.getHelpKey());
+        }
+        for (AppModule m : AppModule.values()) keys.add(m.getKey());
         for (int i = 0; i <= 4; i++) keys.add("pw.level." + i);
         List<String> missing = keys.stream().filter(k -> !el.containsKey(k)).collect(Collectors.toList());
         assertTrue(missing.isEmpty(), "Λείπουν κλειδιά: " + missing);
