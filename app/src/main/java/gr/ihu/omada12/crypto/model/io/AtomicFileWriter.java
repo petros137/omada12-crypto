@@ -25,6 +25,15 @@ public class AtomicFileWriter {
     }
 
     public void write(Path target, Body body) throws CryptoException {
+        write(target, body, true);
+    }
+
+    /** Για μαζική εγγραφή, όπου δεν έχει δοθεί επιβεβαίωση αντικατάστασης. */
+    public void writeNew(Path target, Body body) throws CryptoException {
+        write(target, body, false);
+    }
+
+    private void write(Path target, Body body, boolean replace) throws CryptoException {
         Path dir = target.toAbsolutePath().getParent();
         Path temp = null;
         boolean done = false;
@@ -33,7 +42,8 @@ public class AtomicFileWriter {
             try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(temp))) {
                 body.writeTo(out);
             }
-            move(temp, target);
+            if (replace) move(temp, target);
+            else Files.move(temp, target);
             done = true;
         } catch (IOException e) {
             throw new CryptoException("error.fileWrite", target.getFileName());
@@ -54,7 +64,7 @@ public class AtomicFileWriter {
         try {
             Files.deleteIfExists(temp);
         } catch (IOException ignored) {
-            // Αν δεν σβηστεί, μένει ένα κρυφό .part χωρίς χρήσιμο περιεχόμενο.
+            // Αν το λειτουργικό αρνηθεί τη διαγραφή, μπορεί να μείνει το προσωρινό αρχείο.
         }
     }
 }
