@@ -12,12 +12,18 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <javafx.version>21.0.4</javafx.version>
+    <pdfbox.version>3.0.8</pdfbox.version>
     <junit.version>5.10.2</junit.version>
     <!-- Ορίσματα για τη μελλοντική γραφική εφαρμογή (Ε5). -->
     <app.args></app.args>
   </properties>
 
   <dependencies>
+    <dependency>
+      <groupId>org.apache.pdfbox</groupId>
+      <artifactId>pdfbox</artifactId>
+      <version>${pdfbox.version}</version>
+    </dependency>
     <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-controls</artifactId>
