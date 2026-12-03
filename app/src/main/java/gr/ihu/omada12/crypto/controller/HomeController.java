@@ -13,7 +13,6 @@ import javafx.scene.control.Button;
 public class HomeController {
     private final AppContext ctx;
 
-    @FXML private Button vaultTile;
     @FXML private Button signatureTile;
     @FXML private Button stegoTile;
     @FXML private Button labTile;
@@ -25,7 +24,6 @@ public class HomeController {
 
     /** Οι αντίστοιχες ενότητες ενεργοποιούνται όταν ολοκληρωθούν τα μοντέλα και οι controllers. */
     @FXML private void initialize() {
-        vaultTile.setDisable(true);
         signatureTile.setDisable(true);
         stegoTile.setDisable(true);
         labTile.setDisable(true);
@@ -34,7 +32,9 @@ public class HomeController {
 
     @FXML private void openEncryption() { ctx.getNavigator().show(Screen.ENCRYPTION); }
 
-    @FXML private void openVault() { unavailable(); }
+    @FXML private void openVault() {
+        ctx.getNavigator().show(ctx.getVaultSession().isOpen() ? Screen.VAULT : Screen.VAULT_LIST);
+    }
 
     @FXML private void openSignature() { unavailable(); }
 

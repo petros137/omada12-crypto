@@ -9,8 +9,16 @@ import java.io.IOException;
 
 /** Εκκινεί τη γραφική εφαρμογή και αναθέτει τη σύνθεση των υπηρεσιών στο AppStartup. */
 public class App extends Application {
+    private AppStartup startup;
+
     @Override
     public void start(Stage stage) throws IOException {
-        new AppStartup(stage).start();
+        startup = new AppStartup(stage);
+        startup.start();
+    }
+
+    @Override
+    public void stop() {
+        if (startup != null) startup.stop();
     }
 }

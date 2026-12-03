@@ -1,10 +1,12 @@
 package gr.ihu.omada12.crypto.view;
 
+import gr.ihu.omada12.crypto.model.password.CrackTime;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-// Υλοποιεί: APP-09 (μορφοποίηση για εμφάνιση)
+// Υλοποιεί: VLT-04, LAB-07, APP-09 (μορφοποίηση για εμφάνιση)
 
 /** Μορφοποίηση αριθμών, μεγεθών, ημερομηνιών και χρόνων για εμφάνιση στη διεπαφή. */
 public final class Formats {
@@ -29,5 +31,11 @@ public final class Formats {
         return String.format(Locale.ROOT, "%." + decimals + "f", value);
     }
 
-
+    /** π.χ. «3,2 ημέρες» / «μεγαλύτερο από 1.000.000 αιώνες» */
+    public static String crackTime(I18n i18n, CrackTime time) {
+        String unitKey = "pw.crack." + time.getUnit().name().toLowerCase(Locale.ROOT);
+        double amount = time.getAmount();
+        if (amount > 1_000_000) return i18n.text("pw.crack.huge", i18n.text(unitKey, "1.000.000"));
+        return i18n.text(unitKey, number(amount, amount < 10 ? 1 : 0));
+    }
 }
