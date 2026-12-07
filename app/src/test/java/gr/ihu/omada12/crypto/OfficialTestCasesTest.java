@@ -4,6 +4,12 @@ import gr.ihu.omada12.crypto.model.cipher.AesCipher;
 import gr.ihu.omada12.crypto.model.cipher.CryptoException;
 import gr.ihu.omada12.crypto.model.file.FileCryptoService;
 import gr.ihu.omada12.crypto.model.io.ProgressListener;
+import gr.ihu.omada12.crypto.model.signature.FileSigner;
+import gr.ihu.omada12.crypto.model.signature.SignatureAlgorithm;
+import gr.ihu.omada12.crypto.model.signature.SignatureRecord;
+import gr.ihu.omada12.crypto.model.signature.SignatureVerifier;
+import gr.ihu.omada12.crypto.model.signature.VerificationResult;
+import gr.ihu.omada12.crypto.model.stego.StegoService;
 import gr.ihu.omada12.crypto.model.vault.LoginThrottle;
 import gr.ihu.omada12.crypto.model.vault.VaultManager;
 import gr.ihu.omada12.crypto.model.vault.VaultStore;
@@ -11,8 +17,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.KeyPair;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -71,6 +80,35 @@ class OfficialTestCasesTest {
         assertEquals("error.vaultThrottled", e.getMessageKey());
         clock.now = clock.now.plus(Duration.ofSeconds(31));
         assertTrue(vaults.unlock("Προσωπικά", master).getEntries().isEmpty());
+    }
+
+    @Test
+    @DisplayName("TC-04 · UC-18 · Αλλαγή ενός byte μετά την υπογραφή → «Μη έγκυρη»")
+    void tc04TamperedFileFailsVerification() throws Exception {
+        Path doc = Files.writeString(dir.resolve("symvasi.txt"), "Ο Α πληρώνει στον Β 100 ευρώ.");
+        KeyPair keys = SignatureAlgorithm.generateKeyPair();
+        SignatureRecord record = new FileSigner().sign(doc, keys);
+        assertTrue(new SignatureVerifier().verify(doc, record, keys.getPublic()).isValid());
+
+        Files.writeString(doc, "Ο Α πληρώνει στον Β 900 ευρώ.");
+        VerificationResult result = new SignatureVerifier().verify(doc, record, keys.getPublic());
+        assertFalse(result.isValid());
+        assertEquals("sig.result.invalid", result.getMessageKey());
+    }
+
+    @Test
+    @DisplayName("TC-05 · UC-20/UC-21 · Απόκρυψη και ανάκτηση μηνύματος σε PNG· μήνυμα που δεν χωράει απορρίπτεται")
+    void tc05StegoHideRevealAndCapacity() throws Exception {
+        Path cover = dir.resolve("cover.png");
+        ImageIO.write(new BufferedImage(64, 64, BufferedImage.TYPE_INT_RGB), "png", cover.toFile());
+        StegoService stego = new StegoService();
+        Path out = stego.hideText(cover, "Συνάντηση στις 8", null, dir.resolve("out.jpg"));
+        assertTrue(out.toString().endsWith(".png"));
+        assertEquals("Συνάντηση στις 8", stego.reveal(out, null).getText());
+
+        String tooLong = "x".repeat(64 * 64 * 3 / 8);
+        CryptoException e = assertThrows(CryptoException.class, () -> stego.hideText(cover, tooLong, null, out));
+        assertEquals("error.stegoTooLarge", e.getMessageKey());
     }
 
     /** Ρολόι που προχωράμε με το χέρι, για να μη περιμένει το test 30 δευτερόλεπτα. */
