@@ -1,0 +1,58 @@
+---
+title: "2.1 (τελικό) · Αρχεία και PDF"
+---
+classDiagram
+    direction LR
+    namespace model_file {
+        class BatchEncryptor {
+            +collect(folder) List~Path~
+            +encryptAll(files, baseDir, outputDir, password, listener) BatchReport
+            +onProgress(done, total)
+            +isCancelled() boolean
+        }
+        class BatchReport {
+            +getSucceeded() List~Path~
+            +getFailed() Map~Path, String~
+            +total() int
+        }
+        class EncFileHeader {
+            +getSalt() byte[]
+            +toBytes() byte[]
+            +read(in)$ EncFileHeader
+        }
+        class FileCryptoService {
+            +encrypt(source, target, password, listener)
+            +decrypt(source, target, password, listener)
+            +encryptedName(source)$ Path
+            +decryptedName(source)$ Path
+        }
+        class PdfLocker {
+            +isLocked(pdf) boolean
+            +lock(source, target, password)
+            +unlock(source, target, password)
+        }
+        class StreamCipherPump {
+            +pump(in, out, cipher, total, listener)
+        }
+    }
+    namespace model_io {
+        class AtomicFileWriter {
+            +write(target, body)
+            +writeNew(target, body)
+        }
+        class FileProcessor {
+            +read(file) byte[]
+            +write(file, data)
+        }
+        class ProgressListener {
+            <<interface>>
+            +onProgress(done, total)
+            +isCancelled() boolean
+            +onProgress(done, total) public void
+            +isCancelled() public boolean
+        }
+    }
+    BatchEncryptor --> FileCryptoService
+    FileCryptoService --> StreamCipherPump
+    FileCryptoService --> AtomicFileWriter
+    PdfLocker --> AtomicFileWriter

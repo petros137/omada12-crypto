@@ -1,0 +1,52 @@
+---
+title: "2.1 (τελικό) · Πακέτα και εξαρτήσεις"
+---
+flowchart LR
+    subgraph Διεπαφή["Διεπαφή (View + Controller)"]
+        app["app<br/>3 κλάσεις"]
+        controller["controller<br/>1 κλάσεις"]
+        controller_encryption["controller.encryption<br/>3 κλάσεις"]
+        controller_vault["controller.vault<br/>3 κλάσεις"]
+        view["view<br/>22 κλάσεις"]
+    end
+    subgraph Μοντέλο["Μοντέλο (Model)"]
+        model_cipher["model.cipher<br/>9 κλάσεις"]
+        model_crypto["model.crypto<br/>4 κλάσεις"]
+        model_file["model.file<br/>6 κλάσεις"]
+        model_history["model.history<br/>5 κλάσεις"]
+        model_io["model.io<br/>3 κλάσεις"]
+        model_key["model.key<br/>1 κλάσεις"]
+        model_password["model.password<br/>5 κλάσεις"]
+        model_settings["model.settings<br/>3 κλάσεις"]
+        model_vault["model.vault<br/>11 κλάσεις"]
+    end
+    app --> model_settings
+    app --> view
+    controller --> view
+    controller_encryption --> model_cipher
+    controller_encryption --> model_file
+    controller_encryption --> model_history
+    controller_encryption --> model_key
+    controller_encryption --> view
+    controller_vault --> model_cipher
+    controller_vault --> model_history
+    controller_vault --> model_vault
+    controller_vault --> view
+    model_cipher --> model_crypto
+    model_crypto --> model_cipher
+    model_file --> model_cipher
+    model_file --> model_crypto
+    model_file --> model_io
+    model_io --> model_cipher
+    model_key --> model_cipher
+    model_password --> model_cipher
+    model_vault --> model_cipher
+    model_vault --> model_crypto
+    model_vault --> model_io
+    model_vault --> model_password
+    view --> model_cipher
+    view --> model_history
+    view --> model_io
+    view --> model_password
+    view --> model_settings
+    view --> model_vault

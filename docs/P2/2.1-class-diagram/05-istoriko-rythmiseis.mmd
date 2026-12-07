@@ -1,0 +1,66 @@
+---
+title: "2.1 (τελικό) · Ιστορικό και ρυθμίσεις"
+---
+classDiagram
+    direction LR
+    namespace model_history {
+        class AppModule {
+            <<enumeration>>
+            +getKey() String
+        }
+        class HistoryEntry {
+            +getTimestamp() LocalDateTime
+            +getModule() AppModule
+            +getActionKey() String
+            +getFileName() String
+            +isSuccess() boolean
+        }
+        class HistoryFilter {
+            +module(value) HistoryFilter
+            +failuresOnly(value) HistoryFilter
+            +text(value) HistoryFilter
+            +matches(e) boolean
+            +apply(entries) List~HistoryEntry~
+        }
+        class HistoryRepository {
+            +add(entry)
+            +findAll() List~HistoryEntry~
+            +clear()
+        }
+        class HistoryService {
+            +setEnabled(enabled)
+            +isEnabled() boolean
+            +record(module, actionKey, fileName, success)
+            +find(filter) List~HistoryEntry~
+            +clear()
+        }
+    }
+    namespace model_settings {
+        class AppPaths {
+            +fromSystem()$ AppPaths
+            +home() Path
+            +vaults() Path
+            +history() Path
+            +settings() Path
+        }
+        class Settings {
+            +getLanguage() String
+            +setLanguage(language)
+            +getTheme() Theme
+            +setTheme(theme)
+            +getAccent() String
+            +setAccent(accent)
+            +getAutoLockMinutes() int
+            +setAutoLockMinutes(minutes)
+            +isHistoryEnabled() boolean
+            +setHistoryEnabled(historyEnabled)
+            +…() 2 ακόμη
+        }
+        class SettingsRepository {
+            +load() Settings
+            +save(s)
+        }
+    }
+    HistoryEntry --> AppModule
+    HistoryFilter --> AppModule
+    HistoryService --> HistoryRepository
