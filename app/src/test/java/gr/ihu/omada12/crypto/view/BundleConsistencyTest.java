@@ -1,6 +1,7 @@
 package gr.ihu.omada12.crypto.view;
 
 import gr.ihu.omada12.crypto.model.history.AppModule;
+import gr.ihu.omada12.crypto.model.password.CrackTime;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -11,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
 import java.util.Set;
 import java.util.TreeSet;
@@ -27,8 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * TC-58: τα δύο bundles έχουν ακριβώς τα ίδια κλειδιά και ΚΑΘΕ κλειδί που χρησιμοποιείται στον κώδικα
  * ή στα FXML υπάρχει. Έτσι δεν εμφανίζεται ποτέ «σκέτο» κλειδί στην οθόνη.
- * Τα δυναμικά κλειδιά των Screen και AppModule ελέγχονται από 30/11. Προσωρινά χωρίς CrackTime (Ε7) και
- * TutorialDialog (Ε9): οι κλάσεις αυτές δεν υπάρχουν ακόμη· οι έλεγχοι επιστρέφουν όταν μπουν.
+ * Τα δυναμικά κλειδιά των Screen και AppModule ελέγχονται από 30/11, του CrackTime (μονάδες χρόνου) από 7/12.
+ * Προσωρινά χωρίς TutorialDialog (Ε9): η κλάση δεν υπάρχει ακόμη· ο έλεγχος επιστρέφει όταν μπει.
  */
 class BundleConsistencyTest {
     private static final Path RES = Path.of("src/main/resources/gr/ihu/omada12/crypto");
@@ -70,7 +72,7 @@ class BundleConsistencyTest {
         assertTrue(missing.isEmpty(), "Λείπουν κλειδιά: " + missing);
     }
 
-    @Test // κλειδιά που φτιάχνονται δυναμικά στον κώδικα (τίτλοι/βοήθεια οθονών, ενότητες, επίπεδα ισχύος)
+    @Test // κλειδιά που φτιάχνονται δυναμικά στον κώδικα (τίτλοι/βοήθεια οθονών, ενότητες, ισχύς και χρόνος κωδικού)
     void dynamicKeysExist() {
         List<String> keys = new ArrayList<>();
         for (Screen s : Screen.values()) {
@@ -79,6 +81,7 @@ class BundleConsistencyTest {
         }
         for (AppModule m : AppModule.values()) keys.add(m.getKey());
         for (int i = 0; i <= 4; i++) keys.add("pw.level." + i);
+        for (CrackTime.Unit u : CrackTime.Unit.values()) keys.add("pw.crack." + u.name().toLowerCase(Locale.ROOT));
         List<String> missing = keys.stream().filter(k -> !el.containsKey(k)).collect(Collectors.toList());
         assertTrue(missing.isEmpty(), "Λείπουν κλειδιά: " + missing);
     }
