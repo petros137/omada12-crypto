@@ -1,0 +1,100 @@
+---
+title: "2.1 (τελικό) · Κρυπτογράφηση: Strategy + Factory"
+---
+classDiagram
+    direction LR
+    namespace model_cipher {
+        class AesCipher {
+            +getName() String
+            +getKeyHintKey() String
+            +validateKey(key)
+            +encrypt(text, key) String
+            +decrypt(text, key) String
+        }
+        class AesKeyCipher {
+            +getName() String
+            +getKeyHintKey() String
+            +validateKey(key)
+            +encrypt(text, key) String
+            +decrypt(text, key) String
+            +toSecretKey(base64Key) SecretKey
+        }
+        class Base64Text {
+            +decode(text)$ byte[]
+        }
+        class CaesarCipher {
+            +getName() String
+            +getKeyHintKey() String
+            +validateKey(key)
+            +encrypt(text, key) String
+            +decrypt(text, key) String
+            +apply(text, shift) String
+        }
+        class CipherFactory {
+            +availableAlgorithms()$ List~String~
+            +create(name)$ TextCipher
+        }
+        class ClassicalCipher {
+            <<abstract>>
+            +shift(c, shift)$ char
+            +isLatinLetter(c)$ boolean
+            #requireText(text)
+        }
+        class CryptoException {
+            +getMessageKey() String
+            +getArgs() Object[]
+        }
+        class TextCipher {
+            <<interface>>
+            +getName() String
+            +encrypt(text, key) String
+            +decrypt(text, key) String
+            +validateKey(key)
+            +getKeyHintKey() String
+        }
+        class VigenereCipher {
+            +getName() String
+            +getKeyHintKey() String
+            +validateKey(key)
+            +encrypt(text, key) String
+            +decrypt(text, key) String
+            +keyShift(key, j)$ int
+        }
+    }
+    namespace model_crypto {
+        class AesGcm {
+            +newIv() byte[]
+            +encrypt(data, key, aad) byte[]
+            +decrypt(blob, key, aad) byte[]
+            +newCipher(mode, key, iv, aad) Cipher
+        }
+        class Hex {
+            +encode(bytes)$ String
+            +grouped(bytes)$ String
+        }
+        class KeyDerivation {
+            +newSalt() byte[]
+            +derive(password, salt) SecretKey
+        }
+        class PasswordBox {
+            +overhead()$ int
+            +seal(data, password) byte[]
+            +open(sealed, password) byte[]
+        }
+    }
+    namespace model_key {
+        class KeyManager {
+            +generateAesKey() String
+            +save(key, file)
+            +load(file) String
+        }
+    }
+    TextCipher <|.. AesCipher
+    AesCipher --> PasswordBox
+    TextCipher <|.. AesKeyCipher
+    AesKeyCipher --> AesGcm
+    ClassicalCipher <|-- CaesarCipher
+    TextCipher <|.. ClassicalCipher
+    ClassicalCipher <|-- VigenereCipher
+    PasswordBox --> KeyDerivation
+    PasswordBox --> AesGcm

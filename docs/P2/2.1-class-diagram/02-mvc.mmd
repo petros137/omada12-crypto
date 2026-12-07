@@ -1,0 +1,231 @@
+---
+title: "2.1 (τελικό) · MVC: εφαρμογή, υποδομή διεπαφής, controllers"
+---
+classDiagram
+    direction LR
+    namespace app {
+        class App {
+            +start(stage)
+            +stop()
+        }
+        class AppStartup {
+            +start()
+            +stop()
+        }
+        class Launcher {
+            +main(args)$
+        }
+    }
+    namespace controller {
+        class HomeController {
+            -openEncryption()
+            -openVault()
+            -openSignature()
+            -openStego()
+            -openLab()
+            -openGeneral()
+            -exit()
+        }
+    }
+    namespace controller_encryption {
+        class FileCryptoController {
+            -chooseFiles()
+            -chooseFolder()
+            -encrypt()
+            -decrypt()
+        }
+        class PdfController {
+            -lock()
+            -unlock()
+        }
+        class TextCryptoController {
+            -encrypt()
+            -decrypt()
+            -swap()
+            -copy()
+            -saveOutput()
+            -generateKey()
+            -saveKey()
+            -loadKey()
+        }
+    }
+    namespace controller_vault {
+        class VaultController {
+            -clearFilters()
+            -chooseFiles()
+            -exportSelected()
+            -deleteSelected()
+            -editTag()
+            -preview()
+            -changePassword()
+            -lock()
+        }
+        class VaultEntryActions {
+        }
+        class VaultListController {
+            #updateItem(v, empty)
+            -create()
+            -unlock()
+            -rename()
+            -delete()
+        }
+    }
+    namespace view {
+        class ActionRunner {
+            +run(actionKey, fileName, work, onSuccess) ~T~ void
+            +run(actionKey, fileName, work, onResult, isSuccess) ~T~ void
+            +onProgress(done, total)
+            +isCancelled() boolean
+            +cancel()
+        }
+        class AppContext {
+            +getStage() Stage
+            +getSettings() Settings
+            +getHistory() HistoryService
+            +getVaults() VaultManager
+            +getVaultSession() VaultSession
+            +getI18n() I18n
+            +getNavigator() Navigator
+            +setNavigator(navigator)
+            +dialogs() Dialogs
+            +files() FileDialogs
+            +…() 1 ακόμη
+        }
+        class AutoLockMonitor {
+            +start()
+            +stop()
+        }
+        class ChangePasswordDialog {
+            +getCurrent() char[]
+            +getNext() char[]
+            +getConfirm() char[]
+            +ask(ctx)$ Optional~Result~
+        }
+        class ChoiceFilter {
+            +update(values)
+            +value() String
+            +reset()
+        }
+        class ControllerFactory {
+            +call(type) Object
+        }
+        class Dialogs {
+            +confirm(key, args) boolean
+            +info(key, args)
+            +help(title, text)
+            +askText(key, initial) Optional~String~
+        }
+        class DropZone {
+        }
+        class ExitGuard {
+            +confirmExit(ctx)$ boolean
+        }
+        class Feedback {
+            +ok(key, args)
+            +info(key, args)
+            +error(t)
+            +errorKey(key, args)
+            +clear()
+        }
+        class FileDialogs {
+            +filter(key, patterns) FileFilter
+            +open(titleKey, filters) Path
+            +openMany(titleKey) List~Path~
+            +save(titleKey, initialName, filters) Path
+            +directory(titleKey) Path
+        }
+        class FileFilter {
+            +getDescriptionKey() String
+            +getPatterns() List~String~
+        }
+        class FileSelection {
+            +get() Path
+            +set(value)
+            +pathProperty() ObjectProperty~Path~
+        }
+        class Formats {
+            +size(bytes)$ String
+            +dateTime(t)$ String
+            +number(value, decimals)$ String
+            +crackTime(i18n, time)$ String
+        }
+        class I18n {
+            +getBundle() ResourceBundle
+            +getLocale() Locale
+            +text(key, args) String
+            +error(e) String
+        }
+        class Navigator {
+            +getRoot() Parent
+            +current() Screen
+            +show(screen)
+            +replace(screen)
+            +back()
+            +home()
+            +reload()
+        }
+        class PreviewWindow {
+            +show(ctx, name, data, kind)$ Stage
+            +closeAll()$
+        }
+        class Screen {
+            <<enumeration>>
+            +getCode() String
+            +getFxml() String
+            +getTitleKey() String
+            +getHelpKey() String
+        }
+        class StrengthIndicator {
+            +show(password) PasswordStrength
+        }
+        class TaskRunner {
+            +start(work, onSuccess, onError)$ ~T~ Task~T~
+            #call() T
+            +onProgress(done, total)
+            +isCancelled() boolean
+        }
+        class ThemeManager {
+            +apply(settings)
+        }
+        class Views {
+            +copyToClipboard(text)$
+        }
+    }
+    App --> AppStartup
+    AppStartup --> AppContext
+    AppStartup --> AutoLockMonitor
+    HomeController --> AppContext
+    FileCryptoController --> AppContext
+    FileCryptoController --> Feedback
+    FileCryptoController --> ActionRunner
+    PdfController --> AppContext
+    PdfController --> FileSelection
+    PdfController --> Feedback
+    PdfController --> ActionRunner
+    TextCryptoController --> AppContext
+    TextCryptoController --> Feedback
+    TextCryptoController --> ActionRunner
+    VaultController --> AppContext
+    VaultController --> ChoiceFilter
+    VaultController --> Feedback
+    VaultController --> VaultEntryActions
+    VaultController --> ActionRunner
+    VaultEntryActions --> AppContext
+    VaultEntryActions --> Feedback
+    VaultEntryActions --> ActionRunner
+    VaultListController --> AppContext
+    VaultListController --> Feedback
+    VaultListController --> ActionRunner
+    ActionRunner --> AppContext
+    ActionRunner --> Feedback
+    AppContext --> I18n
+    AppContext --> Navigator
+    AutoLockMonitor --> AppContext
+    ControllerFactory --> AppContext
+    Dialogs --> I18n
+    Feedback --> I18n
+    FileDialogs --> I18n
+    FileSelection --> I18n
+    Navigator --> AppContext
+    Navigator --> Screen
+    StrengthIndicator --> I18n

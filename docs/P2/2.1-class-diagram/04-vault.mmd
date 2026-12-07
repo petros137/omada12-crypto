@@ -1,0 +1,126 @@
+---
+title: "2.1 (τελικό) · Secure Vault και κωδικοί"
+---
+classDiagram
+    direction LR
+    namespace model_password {
+        class CrackTime {
+            +getSeconds() long
+            +forBits(bits)$ CrackTime
+            +getSeconds() double
+            +getUnit() Unit
+            +getAmount() double
+        }
+        class PasswordGenerator {
+            +generate(policy) String
+        }
+        class PasswordPolicy {
+            +getLength() int
+            +useLower() boolean
+            +useUpper() boolean
+            +useDigits() boolean
+            +useSymbols() boolean
+        }
+        class PasswordStrength {
+            +getScore() int
+            +getEntropyBits() double
+            +getCrackTime() CrackTime
+            +getHintKeys() List~String~
+            +getLevelKey() String
+            +getRatio() double
+        }
+        class PasswordStrengthMeter {
+            +evaluate(password) PasswordStrength
+        }
+    }
+    namespace model_vault {
+        class InactivityTimer {
+            +touch()
+            +setTimeout(timeout)
+            +getTimeout() Duration
+            +isExpired() boolean
+        }
+        class LoginThrottle {
+            +remainingSeconds(id) long
+            +recordFailure(id)
+            +recordSuccess(id)
+            +failures(id) int
+        }
+        class PreviewKind {
+            <<enumeration>>
+            +of(type)$ PreviewKind
+        }
+        class Vault {
+            +getFile() Path
+            +getName() String
+            +isLocked() boolean
+            +getEntries() List~VaultEntry~
+            +addFile(source, tag) VaultEntry
+            +add(name, data, tag) VaultEntry
+            +delete(id)
+            +setTag(id, tag)
+            +read(id) byte[]
+            +exportTarget(id, directory) Path
+            +…() 4 ακόμη
+        }
+        class VaultCodec {
+            +encode(entries) byte[]
+            +decode(plain) List~VaultEntry~
+        }
+        class VaultEntry {
+            +getId() String
+            +getName() String
+            +getTag() String
+            +getAddedAt() LocalDateTime
+            +getSize() long
+            +getType() String
+            +copyData() byte[]
+        }
+        class VaultFilter {
+            +text(value) VaultFilter
+            +type(value) VaultFilter
+            +tag(value) VaultFilter
+            +from(value) VaultFilter
+            +to(value) VaultFilter
+            +matches(e) boolean
+            +apply(entries) List~VaultEntry~
+            +typesOf(entries)$ List~String~
+            +tagsOf(entries)$ List~String~
+        }
+        class VaultInfo {
+            +getName() String
+            +getFile() Path
+            +getSizeBytes() long
+            +getModified() LocalDateTime
+        }
+        class VaultManager {
+            +list() List~VaultInfo~
+            +create(name, password, confirm) Vault
+            +checkNewPassword(password, confirm)$
+            +unlock(name, password) Vault
+            +rename(oldName, newName)
+            +delete(name)
+            +remainingWaitSeconds(name) long
+            +pathOf(name) Path
+        }
+        class VaultSession {
+            +open(vault)
+            +current() Vault
+            +isOpen() boolean
+            +touch()
+            +getTimer() InactivityTimer
+            +lock()
+            +lockIfIdle() boolean
+        }
+        class VaultStore {
+            +create(file, password) Vault
+            +open(file, password) Vault
+        }
+    }
+    PasswordStrength --> CrackTime
+    Vault --> VaultStore
+    VaultManager --> VaultStore
+    VaultManager --> LoginThrottle
+    VaultSession --> InactivityTimer
+    VaultSession --> Vault
+    VaultStore --> VaultCodec
