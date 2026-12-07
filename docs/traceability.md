@@ -1,6 +1,6 @@
 # Ιχνηλασιμότητα: απαίτηση → UC → οθόνη → κλάση → test
 
-Ομάδα 12 · Υπεύθυνος: Απόστολος Δαγκλής (Αναλυτής & Ελεγκτής) · ενημέρωση Ε8 (30/11/2026)
+Ομάδα 12 · Υπεύθυνος: Απόστολος Δαγκλής (Αναλυτής & Ελεγκτής) · ενημέρωση Ε9 (7/12/2026)
 
 Κάθε λειτουργική απαίτηση του [1.3](P1/1.3-apaitiseis.md) φαίνεται εδώ μέχρι το test που την ελέγχει.
 Η στήλη «Οθόνη» ακολουθεί το [`othones-UI.md`](P1/othones-UI.md) (UI-xx και καρτέλα).
@@ -26,6 +26,14 @@ HistoryServiceTest, SettingsRepositoryTest και οι έλεγχοι Screen/App
 τα `model/file`, `model/vault`, `model/password`, `model/signature`, `model/stego`, `model/analysis`, `model/lab`:
 οι γραμμές τους μένουν «προγραμματίζεται».
 
+**Έλεγχος 7/12 (Ε9).** Με τα PR #18 και #19 του Ηλία (3/12) μπήκαν τα `model/file`, `model/vault`, `model/password`
+και οι FileCryptoController, PdfController, VaultController, VaultListController, VaultEntryActions (και στο `view/`
+DropZone, FileSelection, ChoiceFilter, StrengthIndicator, ChangePasswordDialog, PreviewWindow, AutoLockMonitor). Μπήκαν
+τα tests FileCryptoServiceTest, BatchEncryptorTest, PdfLockerTest, VaultTest, VaultManagerTest, VaultTimingTest,
+VaultFilterTest, PasswordTest, τα TC-02/TC-03 στο OfficialTestCasesTest και ο έλεγχος CrackTime στο
+BundleConsistencyTest. Λείπουν ακόμη τα `model/signature`, `model/stego`, `model/analysis`, `model/lab` και το
+TutorialDialog: οι γραμμές SIG, STG, LAB-01…06/09 και APP-11/12 μένουν «προγραμματίζεται».
+
 «χειροκίνητα» = λειτουργία καθαρά διεπαφής· ελέγχεται με το χέρι ή με screenshot (2.6).
 
 
@@ -36,33 +44,33 @@ HistoryServiceTest, SettingsRepositoryTest και οι έλεγχοι Screen/App
 | ENC-01 | M | UC-01 | UI-02 Κείμενο | TextCipher, CipherFactory, CaesarCipher, VigenereCipher, AesCipher, AesKeyCipher, TextCryptoController | CipherTest, AesCipherTest, CipherFactoryTest, OfficialTestCasesTest (TC-01) |
 | ENC-02 | M | UC-02 | UI-02 Κείμενο | ίδιες με ENC-01 και Base64Text, TextCryptoController | CipherTest, AesCipherTest |
 | ENC-03 | M | UC-01 | UI-02 Κείμενο | KeyDerivation, PasswordBox, AesCipher | KeyDerivationTest, AesCipherTest |
-| ENC-04 | M | UC-03 | UI-02 Αρχεία | προγραμματίζεται (FileCryptoService, EncFileHeader, StreamCipherPump, FileCryptoController) | προγραμματίζεται (FileCryptoServiceTest) |
-| ENC-05 | M | UC-04 | UI-02 Αρχεία | προγραμματίζεται (FileCryptoService, AtomicFileWriter) | προγραμματίζεται (FileCryptoServiceTest, OfficialTestCasesTest) |
-| ENC-06 | S | UC-03 | UI-02 Αρχεία | προγραμματίζεται (DropZone, FileSelection, FileDialogs) | χειροκίνητα / screenshot (2.6) |
-| ENC-07 | S | UC-05 | UI-02 PDF | προγραμματίζεται (PdfLocker, PdfController) | προγραμματίζεται (PdfLockerTest) |
+| ENC-04 | M | UC-03 | UI-02 Αρχεία | FileCryptoService, EncFileHeader, StreamCipherPump, FileCryptoController | FileCryptoServiceTest (TC-16) |
+| ENC-05 | M | UC-04 | UI-02 Αρχεία | FileCryptoService, AtomicFileWriter | FileCryptoServiceTest (TC-18, TC-19), OfficialTestCasesTest (TC-02) |
+| ENC-06 | S | UC-03 | UI-02 Αρχεία | DropZone, FileSelection, FileDialogs | χειροκίνητα / screenshot (2.6) |
+| ENC-07 | S | UC-05 | UI-02 PDF | PdfLocker, PdfController | PdfLockerTest (TC-22, TC-23) |
 | ENC-08 | S | UC-06 | UI-02 Κείμενο | KeyManager, AesKeyCipher | KeyManagerTest, CipherTest |
 | ENC-09 | S | UC-01 | UI-02 Κείμενο | Views, TextCryptoController | χειροκίνητα |
-| ENC-10 | S | UC-03 | UI-02 Αρχεία | προγραμματίζεται (ProgressListener, StreamCipherPump, TaskRunner, ActionRunner) | προγραμματίζεται (FileCryptoServiceTest) |
-| ENC-11 | C | UC-03 | UI-02 Αρχεία | προγραμματίζεται (BatchEncryptor, BatchReport) | προγραμματίζεται (BatchEncryptorTest) |
+| ENC-10 | S | UC-03 | UI-02 Αρχεία | ProgressListener, StreamCipherPump, TaskRunner, ActionRunner | FileCryptoServiceTest (TC-16, TC-17) |
+| ENC-11 | C | UC-03 | UI-02 Αρχεία | BatchEncryptor, BatchReport | BatchEncryptorTest (TC-21) |
 
 ## Β. Secure Vault (VLT)
 
 | ID | Προτ. | UC | Οθόνη | Κλάση | Test |
 |---|---|---|---|---|---|
-| VLT-01 | M | UC-07 | UI-03 | προγραμματίζεται (VaultManager, VaultStore, PasswordStrengthMeter, StrengthIndicator, VaultListController) | προγραμματίζεται (VaultManagerTest) |
-| VLT-02 | M | UC-08 | UI-03 | προγραμματίζεται (VaultManager, VaultStore) | προγραμματίζεται (VaultTest) |
-| VLT-03 | M | UC-09 | UI-04 | προγραμματίζεται (Vault, VaultCodec, VaultStore, DropZone) | προγραμματίζεται (VaultTest) |
-| VLT-04 | M | UC-10 | UI-04 | προγραμματίζεται (VaultEntry, VaultController) | προγραμματίζεται (VaultTest) |
-| VLT-05 | M | UC-10 | UI-04 | προγραμματίζεται (VaultFilter, ChoiceFilter) | προγραμματίζεται (VaultFilterTest) |
-| VLT-06 | M | UC-11 | UI-04 | προγραμματίζεται (Vault, VaultEntryActions) | προγραμματίζεται (VaultTest) |
-| VLT-07 | M | UC-13 | UI-04 | προγραμματίζεται (Vault, VaultSession, VaultController) | προγραμματίζεται (VaultTest) |
-| VLT-08 | S | UC-13 | UI-04; UI-08 Ρυθμίσεις | προγραμματίζεται (InactivityTimer, VaultSession, AutoLockMonitor, ExitGuard, AppStartup) | προγραμματίζεται (VaultTimingTest) |
-| VLT-09 | S | UC-12 | UI-04 | προγραμματίζεται (Vault, VaultEntryActions, Dialogs) | προγραμματίζεται (VaultTest) |
-| VLT-10 | S | UC-14 | UI-04 | προγραμματίζεται (Vault, ChangePasswordDialog) | προγραμματίζεται (VaultTest) |
-| VLT-11 | S | UC-15 | UI-03 | προγραμματίζεται (VaultManager, VaultInfo, VaultListController) | προγραμματίζεται (VaultManagerTest) |
-| VLT-12 | S | UC-08 | UI-03 | προγραμματίζεται (LoginThrottle, VaultManager) | προγραμματίζεται (VaultManagerTest, VaultTimingTest, OfficialTestCasesTest) |
-| VLT-13 | C | UC-09 | UI-04 | προγραμματίζεται (VaultEntry, Vault, VaultFilter) | προγραμματίζεται (VaultTest, VaultFilterTest) |
-| VLT-14 | C | UC-10 | UI-04 | προγραμματίζεται (Vault, PreviewKind, PreviewWindow) | προγραμματίζεται (VaultTest, VaultFilterTest) |
+| VLT-01 | M | UC-07 | UI-03 | VaultManager, VaultStore, PasswordStrengthMeter, StrengthIndicator, VaultListController | VaultManagerTest (TC-27, TC-28) |
+| VLT-02 | M | UC-08 | UI-03 | VaultManager, VaultStore | VaultTest (TC-29, TC-30), OfficialTestCasesTest (TC-03) |
+| VLT-03 | M | UC-09 | UI-04 | Vault, VaultCodec, VaultStore, DropZone | VaultTest (TC-29) |
+| VLT-04 | M | UC-10 | UI-04 | VaultEntry, VaultController | VaultTest (TC-29) |
+| VLT-05 | M | UC-10 | UI-04 | VaultFilter, ChoiceFilter | VaultFilterTest (TC-31) |
+| VLT-06 | M | UC-11 | UI-04 | Vault, VaultEntryActions | VaultTest (TC-32) |
+| VLT-07 | M | UC-13 | UI-04 | Vault, VaultSession, VaultController | VaultTest (TC-29) |
+| VLT-08 | S | UC-13 | UI-04; UI-08 Ρυθμίσεις | InactivityTimer, VaultSession, AutoLockMonitor, ExitGuard, AppStartup | VaultTimingTest (TC-34) |
+| VLT-09 | S | UC-12 | UI-04 | Vault, VaultEntryActions, Dialogs | VaultTest (TC-33) |
+| VLT-10 | S | UC-14 | UI-04 | Vault, ChangePasswordDialog | VaultTest (TC-35) |
+| VLT-11 | S | UC-15 | UI-03 | VaultManager, VaultInfo, VaultListController | VaultManagerTest (TC-36) |
+| VLT-12 | S | UC-08 | UI-03 | LoginThrottle, VaultManager | VaultManagerTest, VaultTimingTest (TC-37), OfficialTestCasesTest (TC-03) |
+| VLT-13 | C | UC-09 | UI-04 | VaultEntry, Vault, VaultFilter | VaultTest (TC-33), VaultFilterTest (TC-31) |
+| VLT-14 | C | UC-10 | UI-04 | Vault, PreviewKind, PreviewWindow | VaultTest, VaultFilterTest (TC-32) |
 
 ## Γ. Ψηφιακή υπογραφή (SIG)
 
@@ -96,8 +104,8 @@ HistoryServiceTest, SettingsRepositoryTest και οι έλεγχοι Screen/App
 | LAB-04 | C | UC-22 | UI-07 Σύγκριση αλγορίθμων | προγραμματίζεται (BenchmarkCsv) | προγραμματίζεται (BenchmarkTest) |
 | LAB-05 | M | UC-23 | UI-07 Κρυπτανάλυση Caesar | προγραμματίζεται (BruteForceAnalyzer, Candidate, CaesarLabController) | προγραμματίζεται (AnalysisTest) |
 | LAB-06 | C | UC-23 | UI-07 Κρυπτανάλυση Caesar | προγραμματίζεται (FrequencyAnalyzer, CaesarLabController) | προγραμματίζεται (AnalysisTest) |
-| LAB-07 | S | UC-24 | UI-07 Κωδικοί | προγραμματίζεται (PasswordStrengthMeter, PasswordStrength, CrackTime) | προγραμματίζεται (PasswordTest) |
-| LAB-08 | S | UC-24 | UI-07 Κωδικοί | προγραμματίζεται (PasswordGenerator, PasswordPolicy) | προγραμματίζεται (PasswordTest) |
+| LAB-07 | S | UC-24 | UI-07 Κωδικοί | PasswordStrengthMeter, PasswordStrength, CrackTime · προγραμματίζεται (controller της UI-07) | PasswordTest (TC-52), BundleConsistencyTest (κλειδιά CrackTime) |
+| LAB-08 | S | UC-24 | UI-07 Κωδικοί | PasswordGenerator, PasswordPolicy · προγραμματίζεται (controller της UI-07) | PasswordTest (TC-52) |
 | LAB-09 | C | UC-23 | UI-07 Βήμα-βήμα | προγραμματίζεται (CipherStepper, CipherStep, StepperController) | προγραμματίζεται (AnalysisTest) |
 
 ## ΣΤ. Γενικές λειτουργίες (APP)
@@ -106,7 +114,7 @@ HistoryServiceTest, SettingsRepositoryTest και οι έλεγχοι Screen/App
 |---|---|---|---|---|---|
 | APP-01 | M | όλες | UI-01 | HomeController, Screen, AppModule | BundleConsistencyTest (κλειδιά Screen/AppModule) + χειροκίνητα / screenshot (2.6) |
 | APP-02 | M | όλες | όλες | Navigator | χειροκίνητα |
-| APP-03 | M | όλες (και UC-13) | όλες | ExitGuard, AppStartup · προγραμματίζεται (VaultSession) | προγραμματίζεται (VaultTimingTest) + χειροκίνητα |
+| APP-03 | M | όλες (και UC-13) | όλες | ExitGuard, AppStartup, VaultSession | VaultTimingTest + χειροκίνητα (TC-60) |
 | APP-04 | M | όλες | όλες | CryptoException, I18n, Feedback | BundleConsistencyTest |
 | APP-05 | M | όλες (π.χ. UC-12, UC-15) | όλες | Dialogs | χειροκίνητα |
 | APP-06 | S | UC-25 | UI-08 Ρυθμίσεις | I18n · προγραμματίζεται (SettingsController) | BundleConsistencyTest |
@@ -125,8 +133,8 @@ HistoryServiceTest, SettingsRepositoryTest και οι έλεγχοι Screen/App
 | NFR-02 | Ασφάλεια | Επαναλήψεις = 600.000, salt = 16 bytes, νέο salt σε κάθε κρυπτογράφηση | KeyDerivationTest |
 | NFR-03 | Ασφάλεια | Το αρχείο ιστορικού έχει μόνο 5 πεδία (ημερομηνία, ενότητα, ενέργεια, όνομα αρχείου, αποτέλεσμα)· 0 εμφανίσεις του κωδικού στα αρχεία της εφαρμογής | HistoryServiceTest |
 | NFR-04 | Ασφάλεια | Δεν υπάρχει λειτουργία ανάκτησης· η προειδοποίηση εμφανίζεται 1 φορά σε κάθε δημιουργία | χειροκίνητα / screenshot (2.6) |
-| NFR-05 | Αξιοπιστία | Μετά από αποτυχία ή ακύρωση: αρχικό αρχείο ίδιο byte-προς-byte, 0 αρχεία εξόδου | προγραμματίζεται (FileCryptoServiceTest) |
-| NFR-06 | Απόδοση | Χρονομέτρηση: < 1 s για 10.000 χαρακτήρες, < 5 s για 50 MB | προγραμματίζεται (AesCipherTest, FileCryptoServiceTest) |
+| NFR-05 | Αξιοπιστία | Μετά από αποτυχία ή ακύρωση: αρχικό αρχείο ίδιο byte-προς-byte, 0 αρχεία εξόδου | FileCryptoServiceTest (TC-17, TC-18), OfficialTestCasesTest (TC-02) |
+| NFR-06 | Απόδοση | Χρονομέτρηση: < 1 s για 10.000 χαρακτήρες, < 5 s για 50 MB | AesCipherTest (TC-13), FileCryptoServiceTest (TC-20) |
 | NFR-07 | Ευχρηστία | Μέτρηση κλικ για κάθε UC με λειτουργίες M: ≤ 3 | χειροκίνητα |
 | NFR-08 | Ευχρηστία | Αποθήκευση ως «.jpg» δίνει αρχείο .png· είσοδος JPEG δείχνει προειδοποίηση | προγραμματίζεται (StegoServiceTest) |
 | NFR-09 | Διεθνοποίηση | Τα δύο αρχεία πόρων έχουν ακριβώς τα ίδια κλειδιά· 0 κλειδιά που λείπουν | BundleConsistencyTest |
