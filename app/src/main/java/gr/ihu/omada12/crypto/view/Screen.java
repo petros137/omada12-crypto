@@ -10,7 +10,8 @@ public enum Screen {
     HOME("UI-01", "home.fxml"),
     ENCRYPTION("UI-02", "encryption.fxml"),
     VAULT_LIST("UI-03", "vault_list.fxml"),
-    VAULT("UI-04", "vault.fxml");
+    VAULT("UI-04", "vault.fxml"),
+    SIGNATURE("UI-05", "signature.fxml");
 
     private final String code;
     private final String fxml;
