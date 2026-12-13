@@ -24,7 +24,7 @@ public class HomeController {
 
     /** Οι αντίστοιχες ενότητες ενεργοποιούνται όταν ολοκληρωθούν τα μοντέλα και οι controllers. */
     @FXML private void initialize() {
-        signatureTile.setDisable(true);
+        signatureTile.setDisable(false);
         stegoTile.setDisable(true);
         labTile.setDisable(true);
         generalTile.setDisable(true);
@@ -36,7 +36,7 @@ public class HomeController {
         ctx.getNavigator().show(ctx.getVaultSession().isOpen() ? Screen.VAULT : Screen.VAULT_LIST);
     }
 
-    @FXML private void openSignature() { unavailable(); }
+    @FXML private void openSignature() { ctx.getNavigator().show(Screen.SIGNATURE); }
 
     @FXML private void openStego() { unavailable(); }
 
