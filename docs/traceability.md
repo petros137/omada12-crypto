@@ -1,6 +1,6 @@
 # Ιχνηλασιμότητα: απαίτηση → UC → οθόνη → κλάση → test
 
-Ομάδα 12 · Υπεύθυνος: Απόστολος Δαγκλής (Αναλυτής & Ελεγκτής) · ενημέρωση Ε9 (7/12/2026)
+Ομάδα 12 · Υπεύθυνος: Απόστολος Δαγκλής (Αναλυτής & Ελεγκτής) · ενημέρωση Ε10 (14/12/2026)
 
 Κάθε λειτουργική απαίτηση του [1.3](P1/1.3-apaitiseis.md) φαίνεται εδώ μέχρι το test που την ελέγχει.
 Η στήλη «Οθόνη» ακολουθεί το [`othones-UI.md`](P1/othones-UI.md) (UI-xx και καρτέλα).
@@ -33,6 +33,13 @@ DropZone, FileSelection, ChoiceFilter, StrengthIndicator, ChangePasswordDialog, 
 VaultFilterTest, PasswordTest, τα TC-02/TC-03 στο OfficialTestCasesTest και ο έλεγχος CrackTime στο
 BundleConsistencyTest. Λείπουν ακόμη τα `model/signature`, `model/stego`, `model/analysis`, `model/lab` και το
 TutorialDialog: οι γραμμές SIG, STG, LAB-01…06/09 και APP-11/12 μένουν «προγραμματίζεται».
+
+**Έλεγχος 14/12 (Ε10).** Με το PR #23 του Ηλία (13/12) μπήκε το `model/signature` (SignatureAlgorithm, PrivateKeyStore,
+PublicKeyPem, FileSigner, SignatureRecord, SignatureFileCodec, SignatureVerifier, VerificationResult, FileHasher) και οι
+SigKeysController, SignController, VerifyController, HashController. Μπήκαν το SignatureTest (TC-38…TC-42) και το TC-04
+στο OfficialTestCasesTest: οι γραμμές SIG-01…SIG-06 έχουν πλέον πραγματικά ονόματα. Μετά το code freeze (13/12)
+**λείπουν ακόμη** στο `main` τα `model/stego`, `model/analysis`, `model/lab`, οι controllers των UI-06/UI-07/UI-08 και
+το TutorialDialog: οι γραμμές STG-01…06, LAB-01…06/09 και APP-11/12 μένουν «προγραμματίζεται».
 
 «χειροκίνητα» = λειτουργία καθαρά διεπαφής· ελέγχεται με το χέρι ή με screenshot (2.6).
 
@@ -76,12 +83,12 @@ TutorialDialog: οι γραμμές SIG, STG, LAB-01…06/09 και APP-11/12 μ
 
 | ID | Προτ. | UC | Οθόνη | Κλάση | Test |
 |---|---|---|---|---|---|
-| SIG-01 | M | UC-16 | UI-05 Κλειδιά | προγραμματίζεται (SignatureAlgorithm, PrivateKeyStore, SigKeysController) | προγραμματίζεται (SignatureTest) |
-| SIG-02 | M | UC-17 | UI-05 Υπογραφή | προγραμματίζεται (FileSigner, SignatureRecord, SignatureFileCodec, SignController) | προγραμματίζεται (SignatureTest) |
-| SIG-03 | M | UC-18 | UI-05 Επαλήθευση | προγραμματίζεται (SignatureVerifier, VerificationResult, VerifyController) | προγραμματίζεται (SignatureTest, OfficialTestCasesTest) |
-| SIG-04 | S | UC-16 | UI-05 Κλειδιά | προγραμματίζεται (PublicKeyPem) | προγραμματίζεται (SignatureTest) |
-| SIG-05 | S | UC-19 | UI-05 Αποτύπωμα SHA-256 | προγραμματίζεται (FileHasher, Hex, HashController) | προγραμματίζεται (SignatureTest) |
-| SIG-06 | C | UC-18 | UI-05 Κλειδιά; UI-05 Επαλήθευση | προγραμματίζεται (SignatureRecord, SignatureAlgorithm, VerifyController) | προγραμματίζεται (SignatureTest) |
+| SIG-01 | M | UC-16 | UI-05 Κλειδιά | SignatureAlgorithm, PrivateKeyStore, SigKeysController | SignatureTest (TC-38) |
+| SIG-02 | M | UC-17 | UI-05 Υπογραφή | FileSigner, SignatureRecord, SignatureFileCodec, SignController | SignatureTest (TC-40), OfficialTestCasesTest (TC-04) |
+| SIG-03 | M | UC-18 | UI-05 Επαλήθευση | SignatureVerifier, VerificationResult, VerifyController | SignatureTest (TC-40, TC-41), OfficialTestCasesTest (TC-04) |
+| SIG-04 | S | UC-16 | UI-05 Κλειδιά | PublicKeyPem | SignatureTest (TC-39) |
+| SIG-05 | S | UC-19 | UI-05 Αποτύπωμα SHA-256 | FileHasher, Hex, HashController | SignatureTest (TC-42) |
+| SIG-06 | C | UC-18 | UI-05 Κλειδιά; UI-05 Επαλήθευση | SignatureRecord, SignatureAlgorithm, VerifyController | SignatureTest (TC-40), OfficialTestCasesTest (TC-04) |
 
 ## Δ. Στεγανογραφία (STG)
 
