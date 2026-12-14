@@ -4,6 +4,11 @@ import gr.ihu.omada12.crypto.model.cipher.AesCipher;
 import gr.ihu.omada12.crypto.model.cipher.CryptoException;
 import gr.ihu.omada12.crypto.model.file.FileCryptoService;
 import gr.ihu.omada12.crypto.model.io.ProgressListener;
+import gr.ihu.omada12.crypto.model.signature.FileSigner;
+import gr.ihu.omada12.crypto.model.signature.SignatureAlgorithm;
+import gr.ihu.omada12.crypto.model.signature.SignatureRecord;
+import gr.ihu.omada12.crypto.model.signature.SignatureVerifier;
+import gr.ihu.omada12.crypto.model.signature.VerificationResult;
 import gr.ihu.omada12.crypto.model.vault.LoginThrottle;
 import gr.ihu.omada12.crypto.model.vault.MutableClock;
 import gr.ihu.omada12.crypto.model.vault.VaultManager;
@@ -14,6 +19,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.KeyPair;
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -23,13 +29,13 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-// Υλοποιεί: ENC-01, ENC-02, ENC-03, ENC-05, VLT-02, VLT-12, NFR-01, NFR-05 (τα επίσημα test cases του Παραδοτέου 2)
+// Υλοποιεί: ENC-01, ENC-02, ENC-03, ENC-05, VLT-02, VLT-12, SIG-02, SIG-03, SIG-06, NFR-01, NFR-05 (τα επίσημα test cases του Παραδοτέου 2)
 
 /**
  * Τα 5 επίσημα test cases του docs/P2/2.4-test-cases.md § 1 (απόφαση #20).
  * Κάθε μέθοδος = μία γραμμή του πίνακα Test Case # · Description · Test Data · Expected Result.
  * Μπαίνουν σταδιακά, μαζί με τον κώδικα που ελέγχουν: TC-02 με το model/file (Ε6),
- * TC-03 με το Secure Vault (Ε7), TC-04/TC-05 με υπογραφή και στεγανογραφία (Ε8).
+ * TC-03 με το Secure Vault (Ε7), TC-04 με την υπογραφή (PR #23, 13/12)· το TC-05 περιμένει το model/stego.
  */
 class OfficialTestCasesTest {
 
@@ -84,5 +90,25 @@ class OfficialTestCasesTest {
 
         clock.advance(Duration.ofSeconds(31));
         assertTrue(vaults.unlock("Προσωπικά", master).getEntries().isEmpty());
+    }
+
+    @Test
+    @DisplayName("TC-04 · UC-18 ροή 8a1 · Αλλαγή «100» → «900» μετά την υπογραφή → «Μη έγκυρη»")
+    void tc04TamperedFileFailsVerification() throws Exception {
+        Path doc = Files.writeString(dir.resolve("symvasi.txt"), "Ο Α πληρώνει στον Β 100 ευρώ.");
+        KeyPair keys = SignatureAlgorithm.generateKeyPair();
+        SignatureRecord record = new FileSigner().sign(doc, keys);
+
+        // πριν από την αλλαγή: έγκυρη, με το αποτύπωμα του κλειδιού που υπέγραψε
+        VerificationResult before = new SignatureVerifier().verify(doc, record, keys.getPublic());
+        assertTrue(before.isValid());
+        assertEquals("sig.result.valid", before.getMessageKey());
+        assertEquals(SignatureAlgorithm.fingerprint(keys.getPublic()), before.getRecord().getKeyFingerprint());
+
+        // ένα ψηφίο αλλάζει → αλλάζει όλο το SHA-256 → η υπογραφή δεν ταιριάζει
+        Files.writeString(doc, "Ο Α πληρώνει στον Β 900 ευρώ.");
+        VerificationResult after = new SignatureVerifier().verify(doc, record, keys.getPublic());
+        assertFalse(after.isValid());
+        assertEquals("sig.result.invalid", after.getMessageKey());
     }
 }
