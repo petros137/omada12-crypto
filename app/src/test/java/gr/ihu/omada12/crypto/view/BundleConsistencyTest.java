@@ -77,6 +77,10 @@ class BundleConsistencyTest {
         for (AppModule m : AppModule.values()) keys.add(m.getKey());
         for (int i = 0; i <= 4; i++) keys.add("pw.level." + i);
         for (CrackTime.Unit u : CrackTime.Unit.values()) keys.add("pw.crack." + u.name().toLowerCase(Locale.ROOT));
+        for (int i = 1; i <= TutorialDialog.PAGES; i++) {
+            keys.add("tutorial." + i + ".title");
+            keys.add("tutorial." + i + ".body");
+        }
         List<String> missing = keys.stream().filter(k -> !el.containsKey(k)).collect(Collectors.toList());
         assertTrue(missing.isEmpty(), "Λείπουν κλειδιά: " + missing);
     }
