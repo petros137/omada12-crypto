@@ -1,6 +1,7 @@
 package gr.ihu.omada12.crypto;
 
 import gr.ihu.omada12.crypto.model.settings.AppPaths;
+import gr.ihu.omada12.crypto.tools.ScreenshotTool;
 import gr.ihu.omada12.crypto.view.AppContext;
 import gr.ihu.omada12.crypto.view.AutoLockMonitor;
 import gr.ihu.omada12.crypto.view.ExitGuard;
@@ -14,20 +15,31 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
 
 // Υλοποιεί: APP-01, APP-03, APP-07, APP-12, VLT-08
 
-/** Συνθέτει τις κοινές υπηρεσίες, την πλοήγηση και την αρχική σκηνή της εφαρμογής. */
+/**
+ * Συνθέτει τις κοινές υπηρεσίες, την πλοήγηση και την αρχική σκηνή της εφαρμογής.
+ * Με --screenshots=φάκελος τρέχει το σενάριο screenshots σε προσωρινό φάκελο δεδομένων.
+ */
 public class AppStartup {
     private final Stage stage;
+    private final String screenshotsDir;
     private AppContext ctx;
     private AutoLockMonitor monitor;
 
-    public AppStartup(Stage stage) {
+    public AppStartup(Stage stage, Map<String, String> options) {
         this.stage = stage;
+        this.screenshotsDir = options.get("screenshots");
     }
 
     public void start() throws IOException {
+        if (screenshotsDir != null) {
+            System.setProperty("omada12.home", Files.createTempDirectory("omada12-shots").toString());
+        }
         ctx = new AppContext(stage, AppPaths.fromSystem());
         Navigator navigator = new Navigator(ctx);
         ctx.setNavigator(navigator);
@@ -45,7 +57,9 @@ public class AppStartup {
         });
         stage.show();
         monitor.start();
-        if (!ctx.getSettings().isTutorialDone()) {
+        if (screenshotsDir != null) {
+            Platform.runLater(() -> new ScreenshotTool(ctx, Path.of(screenshotsDir)).run());
+        } else if (!ctx.getSettings().isTutorialDone()) {
             Platform.runLater(this::firstRunTutorial);
         }
     }
