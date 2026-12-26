@@ -11,8 +11,6 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Labeled;
 import javafx.scene.control.ListView;
-import javafx.scene.image.PixelReader;
-import javafx.scene.image.WritableImage;
 import javafx.scene.input.Clipboard;
 import javafx.stage.Window;
 
@@ -46,6 +44,7 @@ public class ManualTestRunner {
     private final I18n i18n;
     private final ScriptedFileDialogs files;
     private final List<String> results = new ArrayList<>();
+    private Window dialog;
 
     public ManualTestRunner(AppContext ctx, Path outDir) {
         this.ctx = ctx;
@@ -335,10 +334,10 @@ public class ManualTestRunner {
         show(Screen.VAULT);
         AtomicReference<Boolean> confirmed = new AtomicReference<>();
         robot.fxLater(() -> confirmed.set(gr.ihu.omada12.crypto.view.ExitGuard.confirmExit(ctx)));
-        Window dialog = waitDialog();
-        String text = dialogText(dialog);
-        shotWindow(dialog, "TC-60-1_exodos_me_anoixto");
-        pressDialogButton(dialog, i18n.text("common.yes"));
+        waitDialog();
+        String text = dialogText();
+        shotWindow("TC-60-1_exodos_me_anoixto");
+        pressDialogButton(i18n.text("common.yes"));
         while (confirmed.get() == null) Thread.sleep(50);
         AtomicReference<Boolean> locked = new AtomicReference<>();
         robot.fx(() -> locked.set(!ctx.getVaultSession().isOpen()));
@@ -349,17 +348,17 @@ public class ManualTestRunner {
 
     /** Πρώτη εκκίνηση με κενό φάκελο: εμφανίζεται ο οδηγός. */
     private void tc61Tutorial() throws Exception {
-        Window dialog = waitDialog();
+        waitDialog();
         StringBuilder pages = new StringBuilder();
-        shotWindow(dialog, "TC-61-1_odigos_selida1");
+        shotWindow("TC-61-1_odigos_selida1");
         for (int i = 1; i < 5; i++) {
-            pressDialogButton(dialog, i18n.text("tutorial.next"));
+            pressDialogButton(i18n.text("tutorial.next"));
             Thread.sleep(150);
         }
-        pages.append(dialogPageNo(dialog));
-        shotWindow(dialog, "TC-61-2_odigos_selida5");
-        String buttons = dialogButtons(dialog);
-        pressDialogButton(dialog, i18n.text("tutorial.close"));
+        pages.append(dialogPageNo());
+        shotWindow("TC-61-2_odigos_selida5");
+        String buttons = dialogButtons();
+        pressDialogButton(i18n.text("tutorial.close"));
         Thread.sleep(500);
         AtomicReference<Boolean> done = new AtomicReference<>();
         robot.fx(() -> done.set(ctx.getSettings().isTutorialDone()));
@@ -380,11 +379,11 @@ public class ManualTestRunner {
             if (s == Screen.VAULT) continue;
             show(s);
             robot.fxLater(() -> ((ButtonBase) ctx.getStage().getScene().getRoot().lookup("#nav-help")).fire());
-            Window dialog = waitDialog();
-            String text = dialogText(dialog);
+            waitDialog();
+            String text = dialogText();
             boolean ok = !text.isEmpty() && text.equals(i18n.text(s.getHelpKey()));
-            if (s == Screen.SIGNATURE) shotWindow(dialog, "TC-61-3_voitheia_ypografi");
-            pressDialogButton(dialog, null);
+            if (s == Screen.SIGNATURE) shotWindow("TC-61-3_voitheia_ypografi");
+            pressDialogButton(null);
             all &= ok;
             sb.append(s.getCode()).append(ok ? " ✓ " : " ✗ ");
         }
@@ -564,6 +563,7 @@ public class ManualTestRunner {
         while (System.currentTimeMillis() - start < 15_000) {
             Window w = findDialog();
             if (w != null) {
+                dialog = w;
                 Thread.sleep(300);
                 return w;
             }
@@ -572,10 +572,10 @@ public class ManualTestRunner {
         throw new IllegalStateException("Δεν εμφανίστηκε διάλογος");
     }
 
-    private String dialogText(Window w) throws Exception {
+    private String dialogText() throws Exception {
         AtomicReference<String> out = new AtomicReference<>();
         robot.fx(() -> {
-            DialogPane pane = (DialogPane) w.getScene().getRoot();
+            DialogPane pane = (DialogPane) dialog.getScene().getRoot();
             String t = pane.getContentText();
             if (t == null || t.isEmpty()) t = pane.getHeaderText();
             if ((t == null || t.isEmpty()) && pane.getContent() != null) {
@@ -593,10 +593,10 @@ public class ManualTestRunner {
         return out.get();
     }
 
-    private String dialogPageNo(Window w) throws Exception {
+    private String dialogPageNo() throws Exception {
         AtomicReference<String> out = new AtomicReference<>("");
         robot.fx(() -> {
-            for (Node n : ((DialogPane) w.getScene().getRoot()).getContent().lookupAll(".label")) {
+            for (Node n : ((DialogPane) dialog.getScene().getRoot()).getContent().lookupAll(".label")) {
                 String t = ((Labeled) n).getText();
                 if (t != null && t.matches("\\d+ / \\d+")) out.set(t);
             }
@@ -604,11 +604,11 @@ public class ManualTestRunner {
         return out.get();
     }
 
-    private String dialogButtons(Window w) throws Exception {
+    private String dialogButtons() throws Exception {
         AtomicReference<String> out = new AtomicReference<>();
         robot.fx(() -> {
             List<String> names = new ArrayList<>();
-            DialogPane pane = (DialogPane) w.getScene().getRoot();
+            DialogPane pane = (DialogPane) dialog.getScene().getRoot();
             pane.getButtonTypes().forEach(b -> names.add(b.getText()));
             out.set(String.join("», «", names));
         });
@@ -616,9 +616,9 @@ public class ManualTestRunner {
     }
 
     /** Πατά κουμπί του διαλόγου με αυτό το κείμενο (null = το πρώτο κουμπί που κλείνει τον διάλογο). */
-    private void pressDialogButton(Window w, String text) throws Exception {
+    private void pressDialogButton(String text) throws Exception {
         robot.fx(() -> {
-            DialogPane pane = (DialogPane) w.getScene().getRoot();
+            DialogPane pane = (DialogPane) dialog.getScene().getRoot();
             for (javafx.scene.control.ButtonType t : pane.getButtonTypes()) {
                 if (text == null || text.equals(t.getText())) {
                     ((ButtonBase) pane.lookupButton(t)).fire();
@@ -630,27 +630,12 @@ public class ManualTestRunner {
         Thread.sleep(200);
     }
 
-    private void shotWindow(Window w, String name) throws Exception {
-        robot.fx(() -> writePng(w.getScene().snapshot(null), outDir.resolve(name + ".png")));
+    private void shotWindow(String name) throws Exception {
+        robot.shotDialog(outDir.resolve(name + ".png"));
     }
 
     private void shot(String name) throws Exception {
         robot.shot(outDir.resolve(name + ".png"));
-    }
-
-    private static void writePng(WritableImage fx, Path file) {
-        int w = (int) fx.getWidth();
-        int h = (int) fx.getHeight();
-        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-        PixelReader reader = fx.getPixelReader();
-        for (int y = 0; y < h; y++) {
-            for (int x = 0; x < w; x++) img.setRGB(x, y, reader.getArgb(x, y));
-        }
-        try {
-            ImageIO.write(img, "png", file.toFile());
-        } catch (IOException e) {
-            throw new IllegalStateException(e);
-        }
     }
 
     private void show(Screen screen) throws Exception {
