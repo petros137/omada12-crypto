@@ -12,7 +12,9 @@ public enum Screen {
     VAULT_LIST("UI-03", "vault_list.fxml"),
     VAULT("UI-04", "vault.fxml"),
     SIGNATURE("UI-05", "signature.fxml"),
-    STEGO("UI-06", "stego.fxml");
+    STEGO("UI-06", "stego.fxml"),
+    LAB("UI-07", "lab.fxml"),
+    GENERAL("UI-08", "general.fxml");
 
     private final String code;
     private final String fxml;
