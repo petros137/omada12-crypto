@@ -8,12 +8,14 @@ import gr.ihu.omada12.crypto.view.Navigator;
 import gr.ihu.omada12.crypto.view.PreviewWindow;
 import gr.ihu.omada12.crypto.view.Screen;
 import gr.ihu.omada12.crypto.view.ThemeManager;
+import gr.ihu.omada12.crypto.view.TutorialDialog;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
-// Υλοποιεί: APP-01, APP-03, APP-07, VLT-08
+// Υλοποιεί: APP-01, APP-03, APP-07, APP-12, VLT-08
 
 /** Συνθέτει τις κοινές υπηρεσίες, την πλοήγηση και την αρχική σκηνή της εφαρμογής. */
 public class AppStartup {
@@ -43,6 +45,20 @@ public class AppStartup {
         });
         stage.show();
         monitor.start();
+        if (!ctx.getSettings().isTutorialDone()) {
+            Platform.runLater(this::firstRunTutorial);
+        }
+    }
+
+    /** APP-12: ο οδηγός εμφανίζεται μόνο στην πρώτη εκκίνηση. */
+    private void firstRunTutorial() {
+        TutorialDialog.show(ctx);
+        ctx.getSettings().setTutorialDone(true);
+        try {
+            ctx.saveSettings();
+        } catch (IOException ignored) {
+            // αν δεν αποθηκευτεί, ο οδηγός απλώς θα ξαναεμφανιστεί την επόμενη φορά
+        }
     }
 
     public void stop() {
