@@ -11,8 +11,10 @@ sequenceDiagram
     participant K as KeyDerivation
     participant P as StreamCipherPump
     U->>C: αρχείο .enc, κωδικός, «Αποκρυπτογράφηση» → decrypt() [βήματα 2–4]
-    C->>C: checkSelection(true), checkPassword(pw)
-    alt 2a1 περισσότερα από ένα αρχεία
+    C->>C: checkSelection(true), checkPassword(false)
+    alt κανένα αρχείο
+        C-->>U: «Επιλέξτε πρώτα αρχείο.» → βήμα 2
+    else 2a1 περισσότερα από ένα αρχεία
         C-->>U: «Για αποκρυπτογράφηση επιλέξτε ακριβώς ένα αρχείο .enc.» → βήμα 2
     else 3a1 κενός κωδικός
         C-->>U: «Δώστε κωδικό πρόσβασης.» → βήμα 3
