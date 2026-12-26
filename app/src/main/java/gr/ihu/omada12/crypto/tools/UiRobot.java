@@ -79,8 +79,25 @@ public class UiRobot {
     }
 
     public void shot(Path file) throws Exception {
+        snapshot(false, file);
+    }
+
+    /** Screenshot του ανοιχτού διαλόγου (όχι του κύριου παραθύρου). */
+    public void shotDialog(Path file) throws Exception {
+        snapshot(true, file);
+    }
+
+    private void snapshot(boolean dialog, Path file) throws Exception {
         fx(() -> {
-            WritableImage fx = stage.getScene().snapshot(null);
+            javafx.scene.Scene scene = stage.getScene();
+            if (dialog) {
+                scene = null;
+                for (javafx.stage.Window w : javafx.stage.Window.getWindows()) {
+                    if (w != stage && w.isShowing() && w.getScene() != null) scene = w.getScene();
+                }
+                if (scene == null) throw new IllegalStateException("Δεν υπάρχει ανοιχτός διάλογος");
+            }
+            WritableImage fx = scene.snapshot(null);
             int w = (int) fx.getWidth();
             int h = (int) fx.getHeight();
             BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
@@ -117,9 +134,8 @@ public class UiRobot {
 
     private void clickTextOnce(String text) throws Exception {
         fx(() -> {
-            for (Node n : stage.getScene().getRoot().lookupAll(".button")) {
-                if (n instanceof ButtonBase && text.equals(((ButtonBase) n).getText()) && n.isVisible()
-                        && n.getScene() != null && !n.isDisabled() && isInSelectedContent(n)) {
+            for (Node n : content().lookupAll(".button")) {
+                if (n instanceof ButtonBase && text.equals(((ButtonBase) n).getText()) && n.isVisible() && !n.isDisabled()) {
                     ((ButtonBase) n).fire();
                     return;
                 }
@@ -149,17 +165,6 @@ public class UiRobot {
     /** Ο κόμβος με το fx:id (μόνο στο νήμα JavaFX, για το εργαλείο ελέγχου). */
     public Node node(String id) {
         return find(id);
-    }
-
-    private boolean isInSelectedContent(Node n) {
-        TabPane tabs = tabPane();
-        if (tabs == null) return true;
-        Node content = tabs.getSelectionModel().getSelectedItem().getContent();
-        for (Node p = n; p != null; p = p.getParent()) {
-            if (p == content) return true;
-            if (p == tabs) return false;
-        }
-        return true;
     }
 
     /** Ο κόμβος με αυτό το fx:id στην τρέχουσα οθόνη (ή στην επιλεγμένη καρτέλα της). Μόνο στο νήμα JavaFX. */
