@@ -96,6 +96,72 @@ public class UiRobot {
         });
     }
 
+    /** Εκτελεί κώδικα στο νήμα JavaFX χωρίς να περιμένει (για ενέργειες που ανοίγουν modal διάλογο). */
+    public void fxLater(Runnable action) {
+        Platform.runLater(action);
+    }
+
+    /** Πατά το ορατό κουμπί της οθόνης (ή της μπάρας πλοήγησης) με αυτό το κείμενο. */
+    public void clickText(String text) throws Exception {
+        long start = System.currentTimeMillis();
+        while (true) {
+            try {
+                clickTextOnce(text);
+                return;
+            } catch (IllegalStateException e) {
+                if (System.currentTimeMillis() - start > 5_000) throw e;
+                Thread.sleep(200);
+            }
+        }
+    }
+
+    private void clickTextOnce(String text) throws Exception {
+        fx(() -> {
+            for (Node n : stage.getScene().getRoot().lookupAll(".button")) {
+                if (n instanceof ButtonBase && text.equals(((ButtonBase) n).getText()) && n.isVisible()
+                        && n.getScene() != null && !n.isDisabled() && isInSelectedContent(n)) {
+                    ((ButtonBase) n).fire();
+                    return;
+                }
+            }
+            throw new IllegalStateException("Δεν βρέθηκε κουμπί «" + text + "»");
+        });
+    }
+
+    /** Το κείμενο ενός κόμβου (ετικέτα ή πεδίο) της τρέχουσας οθόνης. */
+    public String text(String id) throws Exception {
+        AtomicReference<String> out = new AtomicReference<>();
+        fx(() -> {
+            Node n = find(id);
+            if (n instanceof TextInputControl) out.set(((TextInputControl) n).getText());
+            else out.set(((javafx.scene.control.Labeled) n).getText());
+        });
+        return out.get();
+    }
+
+    /** Αν ο κόμβος με αυτό το fx:id είναι απενεργοποιημένος. */
+    public boolean disabled(String id) throws Exception {
+        AtomicReference<Boolean> out = new AtomicReference<>();
+        fx(() -> out.set(find(id).isDisabled()));
+        return out.get();
+    }
+
+    /** Ο κόμβος με το fx:id (μόνο στο νήμα JavaFX, για το εργαλείο ελέγχου). */
+    public Node node(String id) {
+        return find(id);
+    }
+
+    private boolean isInSelectedContent(Node n) {
+        TabPane tabs = tabPane();
+        if (tabs == null) return true;
+        Node content = tabs.getSelectionModel().getSelectedItem().getContent();
+        for (Node p = n; p != null; p = p.getParent()) {
+            if (p == content) return true;
+            if (p == tabs) return false;
+        }
+        return true;
+    }
+
     /** Ο κόμβος με αυτό το fx:id στην τρέχουσα οθόνη (ή στην επιλεγμένη καρτέλα της). Μόνο στο νήμα JavaFX. */
     Node find(String id) {
         Node node = content().lookup("#" + id);
