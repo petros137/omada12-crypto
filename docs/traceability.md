@@ -1,6 +1,6 @@
 # Ιχνηλασιμότητα: απαίτηση → UC → οθόνη → κλάση → test
 
-Ομάδα 12 · Υπεύθυνος: Απόστολος Δαγκλής (Αναλυτής & Ελεγκτής) · ενημέρωση Ε10 (14/12/2026)
+Ομάδα 12 · Υπεύθυνος: Απόστολος Δαγκλής (Αναλυτής & Ελεγκτής) · ενημέρωση 26/12/2026
 
 Κάθε λειτουργική απαίτηση του [1.3](P1/1.3-apaitiseis.md) φαίνεται εδώ μέχρι το test που την ελέγχει.
 Η στήλη «Οθόνη» ακολουθεί το [`othones-UI.md`](P1/othones-UI.md) (UI-xx και καρτέλα).
@@ -40,6 +40,13 @@ SigKeysController, SignController, VerifyController, HashController. Μπήκα�
 στο OfficialTestCasesTest: οι γραμμές SIG-01…SIG-06 έχουν πλέον πραγματικά ονόματα. Μετά το code freeze (13/12)
 **λείπουν ακόμη** στο `main` τα `model/stego`, `model/analysis`, `model/lab`, οι controllers των UI-06/UI-07/UI-08 και
 το TutorialDialog: οι γραμμές STG-01…06, LAB-01…06/09 και APP-11/12 μένουν «προγραμματίζεται».
+
+**Έλεγχος 26/12.** Με το PR #26 του Ηλία μπήκε το `model/stego` και οι StegoHideController και StegoRevealController.
+Με το `feat/lab-general` μπήκαν τα `model/lab`, `model/analysis`, οι BenchmarkController, CaesarLabController,
+PasswordLabController, StepperController, SettingsController, HistoryController και το TutorialDialog. Μπήκαν τα tests
+StegoServiceTest, BenchmarkTest, AnalysisTest και το TC-05 στο OfficialTestCasesTest. Δεν μένει πια καμία γραμμή
+«προγραμματίζεται»: κάθε απαίτηση έχει πραγματική κλάση και test ή χειροκίνητο έλεγχο με screenshot
+([2.4 § 5](P2/2.4-test-cases.md), [2.6](P2/2.6-screenshots/)). Τελική εκτέλεση: 93 JUnit πράσινα, 63 TC χωρίς αποτυχία.
 
 «χειροκίνητα» = λειτουργία καθαρά διεπαφής· ελέγχεται με το χέρι ή με screenshot (2.6).
 
@@ -94,26 +101,26 @@ SigKeysController, SignController, VerifyController, HashController. Μπήκα�
 
 | ID | Προτ. | UC | Οθόνη | Κλάση | Test |
 |---|---|---|---|---|---|
-| STG-01 | M | UC-20 | UI-06 Απόκρυψη | προγραμματίζεται (StegoService, LsbCodec, StegoFrame) | προγραμματίζεται (StegoServiceTest, OfficialTestCasesTest) |
-| STG-02 | M | UC-21 | UI-06 Ανάκτηση | προγραμματίζεται (StegoService, RevealedPayload, StegoRevealController) | προγραμματίζεται () |
-| STG-03 | S | UC-20 | UI-06 Απόκρυψη | προγραμματίζεται (PasswordBox, PayloadKind) | προγραμματίζεται (StegoServiceTest) |
-| STG-04 | S | UC-20 | UI-06 Απόκρυψη | προγραμματίζεται (StegoService, LsbCodec, StegoHideController) | προγραμματίζεται (StegoServiceTest) |
-| STG-05 | C | UC-20 | UI-06 Απόκρυψη | προγραμματίζεται (StegoHideController, ImageView) | χειροκίνητα / screenshot (2.6) |
-| STG-06 | C | UC-20 | UI-06 Απόκρυψη; UI-06 Ανάκτηση | προγραμματίζεται (HiddenFile, StegoService) | προγραμματίζεται (StegoServiceTest) |
+| STG-01 | M | UC-20 | UI-06 Απόκρυψη | StegoService, LsbCodec, StegoFrame | StegoServiceTest, OfficialTestCasesTest |
+| STG-02 | M | UC-21 | UI-06 Ανάκτηση | StegoService, RevealedPayload, StegoRevealController | OfficialTestCasesTest (TC-05), StegoServiceTest |
+| STG-03 | S | UC-20 | UI-06 Απόκρυψη | PasswordBox, PayloadKind | StegoServiceTest |
+| STG-04 | S | UC-20 | UI-06 Απόκρυψη | StegoService, LsbCodec, StegoHideController | StegoServiceTest |
+| STG-05 | C | UC-20 | UI-06 Απόκρυψη | StegoHideController, ImageView | χειροκίνητα / screenshot (2.6) |
+| STG-06 | C | UC-20 | UI-06 Απόκρυψη; UI-06 Ανάκτηση | HiddenFile, StegoService | StegoServiceTest |
 
 ## Ε. Εργαστήριο κρυπτογραφίας (LAB)
 
 | ID | Προτ. | UC | Οθόνη | Κλάση | Test |
 |---|---|---|---|---|---|
-| LAB-01 | M | UC-22 | UI-07 Σύγκριση αλγορίθμων | προγραμματίζεται (BenchmarkAlgorithm, JceBenchmarkAlgorithm, AesGcmBenchmark, AesCbcBenchmark, ChaCha20Benchmark, BenchmarkCatalog, BenchmarkRunner) | προγραμματίζεται (BenchmarkTest) |
-| LAB-02 | S | UC-22 | UI-07 Σύγκριση αλγορίθμων | προγραμματίζεται (BenchmarkRunner) | προγραμματίζεται (BenchmarkTest) |
-| LAB-03 | S | UC-22 | UI-07 Σύγκριση αλγορίθμων | προγραμματίζεται (BenchmarkController, BarChart) | χειροκίνητα / screenshot (2.6) |
-| LAB-04 | C | UC-22 | UI-07 Σύγκριση αλγορίθμων | προγραμματίζεται (BenchmarkCsv) | προγραμματίζεται (BenchmarkTest) |
-| LAB-05 | M | UC-23 | UI-07 Κρυπτανάλυση Caesar | προγραμματίζεται (BruteForceAnalyzer, Candidate, CaesarLabController) | προγραμματίζεται (AnalysisTest) |
-| LAB-06 | C | UC-23 | UI-07 Κρυπτανάλυση Caesar | προγραμματίζεται (FrequencyAnalyzer, CaesarLabController) | προγραμματίζεται (AnalysisTest) |
-| LAB-07 | S | UC-24 | UI-07 Κωδικοί | PasswordStrengthMeter, PasswordStrength, CrackTime · προγραμματίζεται (controller της UI-07) | PasswordTest (TC-52), BundleConsistencyTest (κλειδιά CrackTime) |
-| LAB-08 | S | UC-24 | UI-07 Κωδικοί | PasswordGenerator, PasswordPolicy · προγραμματίζεται (controller της UI-07) | PasswordTest (TC-52) |
-| LAB-09 | C | UC-23 | UI-07 Βήμα-βήμα | προγραμματίζεται (CipherStepper, CipherStep, StepperController) | προγραμματίζεται (AnalysisTest) |
+| LAB-01 | M | UC-22 | UI-07 Σύγκριση αλγορίθμων | BenchmarkAlgorithm, JceBenchmarkAlgorithm, AesGcmBenchmark, AesCbcBenchmark, ChaCha20Benchmark, BenchmarkCatalog, BenchmarkRunner | BenchmarkTest |
+| LAB-02 | S | UC-22 | UI-07 Σύγκριση αλγορίθμων | BenchmarkRunner | BenchmarkTest |
+| LAB-03 | S | UC-22 | UI-07 Σύγκριση αλγορίθμων | BenchmarkController, BarChart | χειροκίνητα / screenshot (2.6) |
+| LAB-04 | C | UC-22 | UI-07 Σύγκριση αλγορίθμων | BenchmarkCsv | BenchmarkTest |
+| LAB-05 | M | UC-23 | UI-07 Κρυπτανάλυση Caesar | BruteForceAnalyzer, Candidate, CaesarLabController | AnalysisTest |
+| LAB-06 | C | UC-23 | UI-07 Κρυπτανάλυση Caesar | FrequencyAnalyzer, CaesarLabController | AnalysisTest |
+| LAB-07 | S | UC-24 | UI-07 Κωδικοί | PasswordStrengthMeter, PasswordStrength, CrackTime · PasswordLabController | PasswordTest (TC-52), BundleConsistencyTest (κλειδιά CrackTime) |
+| LAB-08 | S | UC-24 | UI-07 Κωδικοί | PasswordGenerator, PasswordPolicy · PasswordLabController | PasswordTest (TC-52) |
+| LAB-09 | C | UC-23 | UI-07 Βήμα-βήμα | CipherStepper, CipherStep, StepperController | AnalysisTest |
 
 ## ΣΤ. Γενικές λειτουργίες (APP)
 
@@ -124,13 +131,13 @@ SigKeysController, SignController, VerifyController, HashController. Μπήκα�
 | APP-03 | M | όλες (και UC-13) | όλες | ExitGuard, AppStartup, VaultSession | VaultTimingTest + χειροκίνητα (TC-60) |
 | APP-04 | M | όλες | όλες | CryptoException, I18n, Feedback | BundleConsistencyTest |
 | APP-05 | M | όλες (π.χ. UC-12, UC-15) | όλες | Dialogs | χειροκίνητα |
-| APP-06 | S | UC-25 | UI-08 Ρυθμίσεις | I18n · προγραμματίζεται (SettingsController) | BundleConsistencyTest |
+| APP-06 | S | UC-25 | UI-08 Ρυθμίσεις | I18n · SettingsController | BundleConsistencyTest |
 | APP-07 | S | UC-25 | UI-08 Ρυθμίσεις | ThemeManager | SettingsRepositoryTest + screenshot (2.6) |
 | APP-08 | S | UC-25 | UI-08 Ρυθμίσεις | SettingsRepository, Settings | SettingsRepositoryTest |
 | APP-09 | S | UC-26 | UI-08 Ιστορικό | HistoryService, HistoryRepository, HistoryEntry | HistoryServiceTest |
-| APP-10 | S | UC-26 | UI-08 Ρυθμίσεις; UI-08 Ιστορικό | HistoryFilter, HistoryService · προγραμματίζεται (HistoryController) | HistoryServiceTest |
-| APP-11 | S | UC-27 | όλες (κουμπί «?») | προγραμματίζεται (Navigator, Dialogs) | προγραμματίζεται (BundleConsistencyTest) |
-| APP-12 | S | UC-27 | UI-08 Ρυθμίσεις | προγραμματίζεται (TutorialDialog, AppStartup) | προγραμματίζεται (BundleConsistencyTest) + χειροκίνητα |
+| APP-10 | S | UC-26 | UI-08 Ρυθμίσεις; UI-08 Ιστορικό | HistoryFilter, HistoryService · HistoryController | HistoryServiceTest |
+| APP-11 | S | UC-27 | όλες (κουμπί «?») | Navigator, Dialogs | TC-61 (2.4, με την εφαρμογή ανοιχτή) |
+| APP-12 | S | UC-27 | UI-08 Ρυθμίσεις | TutorialDialog, AppStartup | TC-61 (2.4, με την εφαρμογή ανοιχτή) + χειροκίνητα |
 
 ## Μη λειτουργικές απαιτήσεις
 
@@ -143,7 +150,7 @@ SigKeysController, SignController, VerifyController, HashController. Μπήκα�
 | NFR-05 | Αξιοπιστία | Μετά από αποτυχία ή ακύρωση: αρχικό αρχείο ίδιο byte-προς-byte, 0 αρχεία εξόδου | FileCryptoServiceTest (TC-17, TC-18), OfficialTestCasesTest (TC-02) |
 | NFR-06 | Απόδοση | Χρονομέτρηση: < 1 s για 10.000 χαρακτήρες, < 5 s για 50 MB | AesCipherTest (TC-13), FileCryptoServiceTest (TC-20) |
 | NFR-07 | Ευχρηστία | Μέτρηση κλικ για κάθε UC με λειτουργίες M: ≤ 3 | χειροκίνητα |
-| NFR-08 | Ευχρηστία | Αποθήκευση ως «.jpg» δίνει αρχείο .png· είσοδος JPEG δείχνει προειδοποίηση | προγραμματίζεται (StegoServiceTest) |
+| NFR-08 | Ευχρηστία | Αποθήκευση ως «.jpg» δίνει αρχείο .png· είσοδος JPEG δείχνει προειδοποίηση | StegoServiceTest |
 | NFR-09 | Διεθνοποίηση | Τα δύο αρχεία πόρων έχουν ακριβώς τα ίδια κλειδιά· 0 κλειδιά που λείπουν | BundleConsistencyTest |
 | NFR-10 | Φορητότητα | Εκκίνηση και `mvn test` επιτυχή με Java 17 (σε τουλάχιστον Windows και Linux) | `mvn clean test` |
 | NFR-11 | Συντηρησιμότητα | Προσθήκη αλγορίθμου = 1 νέα κλάση + 1 γραμμή στη Factory, 0 αλλαγές σε controllers/FXML | CipherFactoryTest |
