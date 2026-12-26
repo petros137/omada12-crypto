@@ -9,6 +9,7 @@ import gr.ihu.omada12.crypto.model.signature.SignatureAlgorithm;
 import gr.ihu.omada12.crypto.model.signature.SignatureRecord;
 import gr.ihu.omada12.crypto.model.signature.SignatureVerifier;
 import gr.ihu.omada12.crypto.model.signature.VerificationResult;
+import gr.ihu.omada12.crypto.model.stego.StegoService;
 import gr.ihu.omada12.crypto.model.vault.LoginThrottle;
 import gr.ihu.omada12.crypto.model.vault.MutableClock;
 import gr.ihu.omada12.crypto.model.vault.VaultManager;
@@ -17,6 +18,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.KeyPair;
@@ -35,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Τα 5 επίσημα test cases του docs/P2/2.4-test-cases.md § 1 (απόφαση #20).
  * Κάθε μέθοδος = μία γραμμή του πίνακα Test Case # · Description · Test Data · Expected Result.
  * Μπαίνουν σταδιακά, μαζί με τον κώδικα που ελέγχουν: TC-02 με το model/file (Ε6),
- * TC-03 με το Secure Vault (Ε7), TC-04 με την υπογραφή (PR #23, 13/12)· το TC-05 περιμένει το model/stego.
+ * TC-03 με το Secure Vault (Ε7), TC-04 με την υπογραφή (PR #23, 13/12), TC-05 με τη στεγανογραφία (PR #26).
  */
 class OfficialTestCasesTest {
 
@@ -110,5 +113,23 @@ class OfficialTestCasesTest {
         VerificationResult after = new SignatureVerifier().verify(doc, record, keys.getPublic());
         assertFalse(after.isValid());
         assertEquals("sig.result.invalid", after.getMessageKey());
+    }
+
+    @Test
+    @DisplayName("TC-05 · UC-20/UC-21 · Απόκρυψη και ανάκτηση μηνύματος σε PNG· μήνυμα που δεν χωράει απορρίπτεται")
+    void tc05StegoHideRevealAndCapacity() throws Exception {
+        Path cover = dir.resolve("cover.png");
+        ImageIO.write(new BufferedImage(64, 64, BufferedImage.TYPE_INT_RGB), "png", cover.toFile());
+        StegoService stego = new StegoService();
+
+        // η έξοδος είναι πάντα PNG, ακόμη κι αν ζητηθεί .jpg (απόφαση 16)
+        Path out = stego.hideText(cover, "Συνάντηση στις 8", null, dir.resolve("out.jpg"));
+        assertTrue(out.toString().endsWith(".png"));
+        assertEquals("Συνάντηση στις 8", stego.reveal(out, null).getText());
+
+        // 64×64×3 bit = 1536 bytes χωρητικότητα· ένα μήνυμα τόσο μεγάλο δεν χωράει μαζί με την κεφαλίδα
+        String tooLong = "x".repeat(64 * 64 * 3 / 8);
+        CryptoException e = assertThrows(CryptoException.class, () -> stego.hideText(cover, tooLong, null, out));
+        assertEquals("error.stegoTooLarge", e.getMessageKey());
     }
 }
