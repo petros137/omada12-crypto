@@ -12,7 +12,18 @@ const video = url
   ? `<p><b>Σύνδεσμος:</b> <a href="${url}">${url}</a></p>`
   : '<p class="pending"><b>Εκκρεμεί:</b> ο σύνδεσμος YouTube δεν έχει προστεθεί ακόμη (video-url.txt).</p>';
 
-const html = fs.readFileSync(path.join(dir, 'Paradoteo2.html'), 'utf8').replace('{{VIDEO}}', video);
+let html = fs.readFileSync(path.join(dir, 'Paradoteo2.html'), 'utf8').replace('{{VIDEO}}', video);
+
+// Αντίτυπο υποβολής: node build-paradoteo2.js <αρχείο ΑΜ> <έξοδος.pdf>. Οι ΑΜ («Όνομα;ΑΜ» ανά γραμμή) δεν μπαίνουν στο repo.
+const [amFile, amOut] = process.argv.slice(2);
+if (amFile) {
+  html = html.replace('<th>Μέλος</th><th>Ρόλος</th>', '<th>Μέλος</th><th>ΑΜ</th><th>Ρόλος</th>');
+  for (const line of fs.readFileSync(amFile, 'utf8').split(/\r?\n/).filter(Boolean)) {
+    const [name, am] = line.split(';');
+    if (!html.includes('<td>' + name + '</td><td>')) throw new Error('Δεν βρέθηκε το μέλος ' + name);
+    html = html.replace('<td>' + name + '</td><td>', '<td>' + name + '</td><td>' + am + '</td><td>');
+  }
+}
 const tmp = path.join(dir, '.Paradoteo2.build.html');
 fs.writeFileSync(tmp, html, 'utf8');
 
@@ -22,7 +33,7 @@ const edges = [
 ];
 const edge = edges.find(p => fs.existsSync(p));
 if (!edge) throw new Error('Δεν βρέθηκε ο Microsoft Edge');
-const out = path.join(dir, 'Paradoteo2.pdf');
+const out = amOut ? path.resolve(amOut) : path.join(dir, 'Paradoteo2.pdf');
 execFileSync(edge, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer',
   '--print-to-pdf=' + out, 'file:///' + tmp.replace(/\\/g, '/')], { stdio: 'inherit' });
 fs.unlinkSync(tmp);

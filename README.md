@@ -52,4 +52,4 @@ mvn javafx:run
 - **2.4:** [`docs/P2/2.4-test-cases.md`](docs/P2/2.4-test-cases.md): 93 JUnit πράσινα, 63 TC (61 Pass, 2 μερικά, 0 Fail)
 - **2.5:** [`docs/P2/2.5-metrics/telikes-metrikes.md`](docs/P2/2.5-metrics/telikes-metrikes.md), με το MetricsCalculator του μαθήματος
 - **2.6:** [`docs/P2/2.6-screenshots`](docs/P2/2.6-screenshots), 26 εικόνες από την εφαρμογή
-- **2.7 Video:** _εκκρεμεί ο σύνδεσμος YouTube_. Μόλις ανέβει, μπαίνει στο `docs/P2/video-url.txt` και ξαναφτιάχνεται το PDF.
+- **2.7 Video:** https://youtu.be/0usKmNoNjis (3:18)

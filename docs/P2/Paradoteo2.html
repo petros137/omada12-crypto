@@ -8,18 +8,24 @@
   body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f; }
   h1 { font-size: 20pt; color: #8b1a1a; margin: 0 0 6pt; }
   h2 { font-size: 15pt; color: #8b1a1a; border-bottom: 1.5pt solid #8b1a1a; padding-bottom: 3pt; margin: 0 0 10pt; page-break-before: always; }
-  h3 { font-size: 12pt; color: #333; margin: 14pt 0 6pt; }
+  h3 { font-size: 12pt; color: #333; margin: 9pt 0 4pt; page-break-after: avoid; }
   p { margin: 0 0 7pt; text-align: justify; }
   table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9pt; page-break-inside: auto; }
   th, td { border: 0.6pt solid #b9b9b9; padding: 3pt 5pt; vertical-align: top; text-align: left; }
   th { background: #f1e3e3; }
   tr { page-break-inside: avoid; }
   code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f4f4; padding: 0 2pt; }
-  pre { font-family: Consolas, monospace; font-size: 8.5pt; background: #f4f4f4; padding: 6pt; white-space: pre-wrap; }
+  pre { font-family: Consolas, monospace; font-size: 8pt; margin: 4pt 0 6pt; background: #f4f4f4; padding: 6pt; white-space: pre-wrap; }
   figure { margin: 8pt 0 12pt; text-align: center; page-break-inside: avoid; }
   figure img { max-width: 100%; max-height: 225mm; border: 0.5pt solid #ccc; }
   figure.shot img { max-height: 105mm; }
   figcaption { font-size: 9pt; color: #555; margin-top: 3pt; }
+  @page wide { size: A4 landscape; margin: 14mm 14mm 12mm 14mm; }
+  figure.wide { page: wide; margin: 0; }
+  figure.wide img { max-height: 166mm; }
+  figure.first img { max-height: 172mm; }
+  table.compact td, table.compact th { padding: 1.5pt 5pt; }
+  td.nw, th.nw { white-space: nowrap; }
   .cover { text-align: center; padding-top: 45mm; }
   .cover .uni { font-size: 13pt; letter-spacing: 1pt; color: #444; }
   .cover h1 { font-size: 26pt; margin-top: 30mm; }
@@ -36,8 +42,8 @@
 <body>
 
 <section class="cover">
-  <div class="uni">ΔΙΕΘΝΕΣ ΠΑΝΕΠΙΣΤΗΜΙΟ ΤΗΣ ΕΛΛΑΔΟΣ<br>Τμήμα Μηχανικών Πληροφορικής και Ηλεκτρονικών Συστημάτων</div>
-  <div class="sub" style="margin-top:8mm">Μηχανική Λογισμικού · 2026-2027</div>
+  <div class="uni">ΔΙΕΘΝΕΣ ΠΑΝΕΠΙΣΤΗΜΙΟ ΤΗΣ ΕΛΛΑΔΟΣ (ΔΙΠΑΕ)</div>
+  <div class="sub" style="margin-top:8mm">Μηχανική Λογισμικού (1742) · Ακαδημαϊκό έτος 2026-2027</div>
   <h1>Εργαλείο Ασφάλειας<br>Προσωπικών Δεδομένων</h1>
   <div class="sub">Παραδοτέο 2 · Ομάδα 12</div>
   <table>
@@ -47,7 +53,7 @@
     <tr><td>Λεωνίδας Δημητριάδης</td><td>Σχεδιαστής</td></tr>
     <tr><td>Ηλίας Γαβριηλίδης</td><td>Προγραμματιστής</td></tr>
   </table>
-  <p style="text-align:center; margin-top:15mm">Αποθετήριο: <code>https://github.com/petros137/omada12-crypto</code><br>Δεκέμβριος 2026</p>
+  <p style="text-align:center; margin-top:15mm">Διδάσκουσα: Ελβίρα-Μαρία Αρβανίτου<br>Αποθετήριο: <code>https://github.com/petros137/omada12-crypto</code><br>Δεκέμβριος 2026</p>
 </section>
 
 <h2>Περιεχόμενα</h2>
@@ -83,15 +89,15 @@
 <p>Πρότυπα σχεδίασης: <b>Strategy + Factory</b> για τους αλγορίθμους κειμένου (<code>TextCipher</code>, <code>CipherFactory</code>),
 <b>Template Method</b> για τους αλγορίθμους του εργαστηρίου (<code>JceBenchmarkAlgorithm</code>), <b>Repository</b> για ιστορικό
 και ρυθμίσεις. Λόγω μεγέθους (122 κλάσεις) το διάγραμμα δίνεται σε ένα συνολικό διάγραμμα πακέτων και οκτώ επιμέρους διαγράμματα.</p>
-<figure><img src="2.1-class-diagram/00-paketa.png"><figcaption>Σχήμα 2.1.0 — Πακέτα και εξαρτήσεις (από τα imports του τελικού κώδικα)</figcaption></figure>
+<figure class="first"><img src="2.1-class-diagram/00-paketa.png"><figcaption>Σχήμα 2.1.0 — Πακέτα και εξαρτήσεις (από τα imports του τελικού κώδικα)</figcaption></figure>
 <figure><img src="2.1-class-diagram/01-kryptografisi.png"><figcaption>Σχήμα 2.1.1 — Κρυπτογράφηση κειμένου: Strategy + Factory, AES-256-GCM με PBKDF2, Caesar, Vigenère</figcaption></figure>
 <figure><img src="2.1-class-diagram/02-mvc.png"><figcaption>Σχήμα 2.1.2 — MVC: εκκίνηση, υποδομή διεπαφής και controllers</figcaption></figure>
 <figure><img src="2.1-class-diagram/03-arxeia.png"><figcaption>Σχήμα 2.1.3 — Κρυπτογράφηση αρχείων (.enc), μαζική κρυπτογράφηση και κλείδωμα PDF</figcaption></figure>
 <figure><img src="2.1-class-diagram/04-vault.png"><figcaption>Σχήμα 2.1.4 — Secure Vault, κύριος κωδικός, καθυστέρηση μετά από λάθη, αυτόματο κλείδωμα, ισχύς κωδικών</figcaption></figure>
 <figure><img src="2.1-class-diagram/05-istoriko-rythmiseis.png"><figcaption>Σχήμα 2.1.5 — Ιστορικό ενεργειών και ρυθμίσεις</figcaption></figure>
-<figure><img src="2.1-class-diagram/06-ypografi.png"><figcaption>Σχήμα 2.1.6 — Ψηφιακή υπογραφή Ed25519 και SHA-256</figcaption></figure>
-<figure><img src="2.1-class-diagram/07-steganografia.png"><figcaption>Σχήμα 2.1.7 — Στεγανογραφία LSB σε PNG (UI-06)</figcaption></figure>
-<figure><img src="2.1-class-diagram/08-ergastirio-genika.png"><figcaption>Σχήμα 2.1.8 — Εργαστήριο (UI-07) και Γενικά (UI-08)</figcaption></figure>
+<figure class="wide"><img src="2.1-class-diagram/06-ypografi.png"><figcaption>Σχήμα 2.1.6 — Ψηφιακή υπογραφή Ed25519 και SHA-256</figcaption></figure>
+<figure class="wide"><img src="2.1-class-diagram/07-steganografia.png"><figcaption>Σχήμα 2.1.7 — Στεγανογραφία LSB σε PNG (UI-06)</figcaption></figure>
+<figure class="wide"><img src="2.1-class-diagram/08-ergastirio-genika.png"><figcaption>Σχήμα 2.1.8 — Εργαστήριο (UI-07) και Γενικά (UI-08)</figcaption></figure>
 
 <!-- ============================================================ 2.2 -->
 <h2>2.2 Διαγράμματα ακολουθίας</h2>
@@ -107,12 +113,12 @@
   <tr><td>2.2.5</td><td>UC-18 Επαλήθευση ψηφιακής υπογραφής</td><td>VerifyController, SignatureVerifier, SignatureFileCodec, PublicKeyPem</td></tr>
   <tr><td>2.2.6</td><td>UC-20 Απόκρυψη μηνύματος σε εικόνα</td><td>StegoHideController, StegoService, LsbCodec, ImageFormatPolicy</td></tr>
 </table>
-<figure><img src="2.2-sequence/UC-01.png"><figcaption>Σχήμα 2.2.1 — UC-01 Κρυπτογράφηση κειμένου</figcaption></figure>
-<figure><img src="2.2-sequence/UC-04.png"><figcaption>Σχήμα 2.2.2 — UC-04 Αποκρυπτογράφηση αρχείου .enc</figcaption></figure>
-<figure><img src="2.2-sequence/UC-07.png"><figcaption>Σχήμα 2.2.3 — UC-07 Δημιουργία θησαυροφυλακίου</figcaption></figure>
-<figure><img src="2.2-sequence/UC-08.png"><figcaption>Σχήμα 2.2.4 — UC-08 Ξεκλείδωμα θησαυροφυλακίου</figcaption></figure>
-<figure><img src="2.2-sequence/UC-18.png"><figcaption>Σχήμα 2.2.5 — UC-18 Επαλήθευση ψηφιακής υπογραφής</figcaption></figure>
-<figure><img src="2.2-sequence/UC-20.png"><figcaption>Σχήμα 2.2.6 — UC-20 Απόκρυψη μηνύματος σε εικόνα</figcaption></figure>
+<figure class="wide"><img src="2.2-sequence/UC-01.png"><figcaption>Σχήμα 2.2.1 — UC-01 Κρυπτογράφηση κειμένου</figcaption></figure>
+<figure class="wide"><img src="2.2-sequence/UC-04.png"><figcaption>Σχήμα 2.2.2 — UC-04 Αποκρυπτογράφηση αρχείου .enc</figcaption></figure>
+<figure class="wide"><img src="2.2-sequence/UC-07.png"><figcaption>Σχήμα 2.2.3 — UC-07 Δημιουργία θησαυροφυλακίου</figcaption></figure>
+<figure class="wide"><img src="2.2-sequence/UC-08.png"><figcaption>Σχήμα 2.2.4 — UC-08 Ξεκλείδωμα θησαυροφυλακίου</figcaption></figure>
+<figure class="wide"><img src="2.2-sequence/UC-18.png"><figcaption>Σχήμα 2.2.5 — UC-18 Επαλήθευση ψηφιακής υπογραφής</figcaption></figure>
+<figure class="wide"><img src="2.2-sequence/UC-20.png"><figcaption>Σχήμα 2.2.6 — UC-20 Απόκρυψη μηνύματος σε εικόνα</figcaption></figure>
 
 <!-- ============================================================ 2.3 -->
 <h2>2.3 Υλοποίηση</h2>
@@ -130,17 +136,18 @@
 <p>Υλοποιήθηκαν και οι 58 λειτουργικές απαιτήσεις του 1.3 σε 122 κλάσεις και 3.310 γραμμές κώδικα (εκτός tests).</p>
 <table>
   <tr><th>Ενότητα</th><th>Απαιτήσεις</th><th>Οθόνη</th><th>Πακέτα</th></tr>
-  <tr><td>Κρυπτογράφηση κειμένου, αρχείων, PDF</td><td>ENC-01…ENC-11</td><td>UI-02</td><td>model.cipher, model.crypto, model.file, model.key</td></tr>
-  <tr><td>Secure Vault</td><td>VLT-01…VLT-14</td><td>UI-03, UI-04</td><td>model.vault, model.password</td></tr>
-  <tr><td>Ψηφιακή υπογραφή και SHA-256</td><td>SIG-01…SIG-06</td><td>UI-05</td><td>model.signature</td></tr>
-  <tr><td>Στεγανογραφία</td><td>STG-01…STG-06</td><td>UI-06</td><td>model.stego</td></tr>
-  <tr><td>Εργαστήριο κρυπτογραφίας</td><td>LAB-01…LAB-09</td><td>UI-07</td><td>model.lab, model.analysis, model.password</td></tr>
-  <tr><td>Γενικές λειτουργίες</td><td>APP-01…APP-12</td><td>UI-01, UI-08</td><td>model.history, model.settings, view</td></tr>
+  <tr><td>Κρυπτογράφηση κειμένου, αρχείων, PDF</td><td class="nw">ENC-01…ENC-11</td><td class="nw">UI-02</td><td>model.cipher, model.crypto, model.file, model.key</td></tr>
+  <tr><td>Secure Vault</td><td class="nw">VLT-01…VLT-14</td><td class="nw">UI-03, UI-04</td><td>model.vault, model.password</td></tr>
+  <tr><td>Ψηφιακή υπογραφή και SHA-256</td><td class="nw">SIG-01…SIG-06</td><td class="nw">UI-05</td><td>model.signature</td></tr>
+  <tr><td>Στεγανογραφία</td><td class="nw">STG-01…STG-06</td><td class="nw">UI-06</td><td>model.stego</td></tr>
+  <tr><td>Εργαστήριο κρυπτογραφίας</td><td class="nw">LAB-01…LAB-09</td><td class="nw">UI-07</td><td>model.lab, model.analysis, model.password</td></tr>
+  <tr><td>Γενικές λειτουργίες</td><td class="nw">APP-01…APP-12</td><td class="nw">UI-01, UI-08</td><td>model.history, model.settings, view</td></tr>
 </table>
 <h3>Δομή του κώδικα</h3>
 <pre>app/src/main/java/gr/ihu/omada12/crypto
 ├── App, AppStartup, Launcher      εκκίνηση (η AppStartup κρατά όλη τη λογική, ώστε να μετριέται)
-├── controller/                    encryption, vault, signature, stego, lab, general και HomeController
+├── controller/                    HomeController, encryption, vault, signature, stego,
+│                                  lab, general
 ├── model/                         cipher, crypto, file, io, key, vault, password, signature, stego,
 │                                  lab, analysis, history, settings   (καμία εξάρτηση από JavaFX)
 ├── view/                          Navigator, AppContext, I18n, Dialogs, Feedback, ThemeManager, ...
@@ -153,7 +160,7 @@ mvn clean test      # 93 tests
 mvn javafx:run      # εκκίνηση της εφαρμογής</pre>
 <p>Κανόνες κώδικα της ομάδας (CONTRIBUTING): κάθε κλάση γράφει στην αρχή <code>// Υλοποιεί: …</code> με τα ID των απαιτήσεων,
 σχόλια στα ελληνικά, και καμία μέθοδος με παράμετρο τύπου JavaFX, ώστε όλες οι κλάσεις να μετριούνται από το MetricsCalculator.
-Κάθε αλλαγή μπήκε στο <code>main</code> με Pull Request.</p>
+Οι ενότητες της εφαρμογής μπήκαν στο <code>main</code> με Pull Request.</p>
 
 <!-- ============================================================ 2.4 -->
 <h2>2.4 Έλεγχος</h2>
@@ -193,7 +200,7 @@ mvn javafx:run      # εκκίνηση της εφαρμογής</pre>
 εφαρμογής: 122 κλάσεις του <code>app/src/main</code>, χωρίς τα tests και τα εργαλεία ανάπτυξης (<code>tools</code>). Δύο εκτελέσεις
 έδωσαν ίδιο αποτέλεσμα. Το εργαλείο δεν βγάζει απευθείας CC, CF και FO. Γι' αυτό το CF υπολογίστηκε από το CBO με τον τύπο του
 ορισμού, και το FO είναι εκτίμηση από τον πηγαίο κώδικα (κλάσεις του έργου που αναφέρει κάθε κλάση).</p>
-<table>
+<table class="compact">
   <tr><th>Μετρική</th><th>Στήλη / υπολογισμός</th><th>Τιμή</th><th>Μέγιστο (κλάση)</th></tr>
   <tr><td>Lines of Code (LoC)</td><td>SIZE1</td><td>3.310 συνολικά · 27,1 ανά κλάση</td><td>114 (StegoHideController)</td></tr>
   <tr><td>Number of Classes (NOC)</td><td>γραμμές του CSV</td><td>122</td><td>—</td></tr>
@@ -232,7 +239,7 @@ CBO ≤ 14. Τη μεγαλύτερη σύζευξη έχουν οι controllers
 <figure class="shot"><img src="2.6-screenshots/SS-UC02-02_lathos_kodikos.png"><figcaption>UC-02 · Αποκρυπτογράφηση με λάθος κωδικό: μήνυμα σφάλματος, καμία έξοδος</figcaption></figure>
 <figure class="shot"><img src="2.6-screenshots/SS-UC01-02_caesar_HELLO_KHOOR.png"><figcaption>UC-01 · Caesar με κλειδί 3: «HELLO» → «KHOOR»</figcaption></figure>
 <figure class="shot"><img src="2.6-screenshots/SS-UC03-01_arxeia.png"><figcaption>UC-03, UC-04 · Κρυπτογράφηση αρχείων: σύρσιμο ή επιλογή, κωδικός, μπάρα προόδου</figcaption></figure>
-<figure class="shot"><img src="2.6-screenshots/SS-UC05-01_pdf.png"><figcaption>UC-05, UC-06 · Κλείδωμα και ξεκλείδωμα PDF</figcaption></figure>
+<figure class="shot"><img src="2.6-screenshots/SS-UC05-01_pdf.png"><figcaption>UC-05 · Κλείδωμα και ξεκλείδωμα PDF</figcaption></figure>
 <figure class="shot"><img src="2.6-screenshots/SS-UC07-01_thisavrofylakia.png"><figcaption>UC-07, UC-08 · Θησαυροφυλάκια και δημιουργία νέου, με την προειδοποίηση ότι ο κωδικός δεν ανακτάται</figcaption></figure>
 <figure class="shot"><img src="2.6-screenshots/SS-UC10-01_periexomena.png"><figcaption>UC-09, UC-10 · Περιεχόμενα ξεκλείδωτου θησαυροφυλακίου</figcaption></figure>
 <figure class="shot"><img src="2.6-screenshots/SS-UC10-02_anazitisi.png"><figcaption>UC-10 · Αναζήτηση στα αρχεία του θησαυροφυλακίου</figcaption></figure>
@@ -254,7 +261,7 @@ CBO ≤ 14. Τη μεγαλύτερη σύζευξη έχουν οι controllers
 
 <!-- ============================================================ 2.7 -->
 <h2>2.7 Tutorial video (YouTube)</h2>
-<p>Το video (περίπου 4 λεπτά) παρουσιάζει τις έξι ενότητες με τη σειρά του σεναρίου <code>docs/P2/2.7-video.md</code>: κρυπτογράφηση
+<p>Το video διαρκεί 3:18, έχει αφήγηση στα ελληνικά και παρουσιάζει τις έξι ενότητες με τη σειρά του σεναρίου <code>docs/P2/2.7-video.md</code>: κρυπτογράφηση
 κειμένου και αρχείου, θησαυροφυλάκιο, υπογραφή και επαλήθευση, στεγανογραφία, εργαστήριο, ρυθμίσεις.</p>
 {{VIDEO}}
 

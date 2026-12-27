@@ -22,7 +22,7 @@ mvn javafx:run -Dapp.args=--screenshots=../docs/P2/2.6-screenshots
 | ![](SS-UC01-02_caesar_HELLO_KHOOR.png) `SS-UC01-02` | UI-02 Κείμενο | Caesar με κλειδί 3: «HELLO» → «KHOOR» | UC-01 · TC-06 |
 | ![](SS-UC01-03_keno_keimeno.png) `SS-UC01-03` | UI-02 Κείμενο | Κενό κείμενο: «Δώστε κείμενο για επεξεργασία.» | UC-01 · TC-08 |
 | ![](SS-UC03-01_arxeia.png) `SS-UC03-01` | UI-02 Αρχεία | Καρτέλα αρχείων: σύρσιμο ή επιλογή, κωδικός, μπάρα προόδου | UC-03, UC-04 |
-| ![](SS-UC05-01_pdf.png) `SS-UC05-01` | UI-02 PDF | Κλείδωμα και ξεκλείδωμα PDF με κωδικό | UC-05, UC-06 |
+| ![](SS-UC05-01_pdf.png) `SS-UC05-01` | UI-02 PDF | Κλείδωμα και ξεκλείδωμα PDF με κωδικό | UC-05 |
 | ![](SS-UC07-01_thisavrofylakia.png) `SS-UC07-01` | UI-03 | Λίστα θησαυροφυλακίων και φόρμα δημιουργίας με την προειδοποίηση NFR-04 | UC-07, UC-08 |
 | ![](SS-UC10-01_periexomena.png) `SS-UC10-01` | UI-04 | Περιεχόμενα ξεκλείδωτου θησαυροφυλακίου | UC-09, UC-10 |
 | ![](SS-UC10-02_anazitisi.png) `SS-UC10-02` | UI-04 | Αναζήτηση «pass» στα αρχεία του θησαυροφυλακίου | UC-10 · TC-31 |
