@@ -114,7 +114,8 @@ public class Navigator {
         }
     }
 
-    private void updateThemeLabel() {
+    /** Ενημερώνει το κουμπί θέματος (καλείται και όταν το θέμα αλλάζει από τις Ρυθμίσεις). */
+    public void updateThemeLabel() {
         I18n i18n = context.getI18n();
         String key = context.getSettings().getTheme() == Settings.Theme.LIGHT
                 ? "settings.themeDark" : "settings.themeLight";

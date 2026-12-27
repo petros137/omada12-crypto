@@ -3,6 +3,7 @@ package gr.ihu.omada12.crypto;
 import gr.ihu.omada12.crypto.model.settings.AppPaths;
 import gr.ihu.omada12.crypto.tools.ManualTestRunner;
 import gr.ihu.omada12.crypto.tools.ScreenshotTool;
+import gr.ihu.omada12.crypto.tools.VideoTour;
 import gr.ihu.omada12.crypto.view.AppContext;
 import gr.ihu.omada12.crypto.view.AutoLockMonitor;
 import gr.ihu.omada12.crypto.view.ExitGuard;
@@ -25,12 +26,14 @@ import java.util.Map;
 /**
  * Συνθέτει τις κοινές υπηρεσίες, την πλοήγηση και την αρχική σκηνή της εφαρμογής.
  * Με --screenshots=φάκελος τρέχει το σενάριο screenshots σε προσωρινό φάκελο δεδομένων·
- * με --manual-tests=φάκελος εκτελεί τα χειροκίνητα test cases του 2.4 (εργαλείο ManualTestRunner).
+ * με --manual-tests=φάκελος εκτελεί τα χειροκίνητα test cases του 2.4 (εργαλείο ManualTestRunner)·
+ * με --video=φάκελος γράφει το tutorial video του 2.7 (εργαλείο VideoTour).
  */
 public class AppStartup {
     private final Stage stage;
     private final String screenshotsDir;
     private final String manualTestsDir;
+    private final String videoDir;
     private AppContext ctx;
     private AutoLockMonitor monitor;
 
@@ -38,6 +41,7 @@ public class AppStartup {
         this.stage = stage;
         this.screenshotsDir = options.get("screenshots");
         this.manualTestsDir = options.get("manual-tests");
+        this.videoDir = options.get("video");
     }
 
     public void start() throws IOException {
@@ -63,6 +67,8 @@ public class AppStartup {
         monitor.start();
         if (screenshotsDir != null) {
             Platform.runLater(() -> new ScreenshotTool(ctx, Path.of(screenshotsDir)).run());
+        } else if (videoDir != null) {
+            Platform.runLater(() -> new VideoTour(ctx, Path.of(videoDir)).run());
         } else if (!ctx.getSettings().isTutorialDone()) {
             Platform.runLater(this::firstRunTutorial);
             if (manualTestsDir != null) new ManualTestRunner(ctx, Path.of(manualTestsDir)).run(true);
