@@ -1,0 +1,108 @@
+---
+title: "2.1 (τελικό) · Εργαστήριο (UI-07) και Γενικά (UI-08)"
+---
+classDiagram
+    direction LR
+    namespace controller_lab {
+        class BenchmarkController {
+            -BenchmarkRunner benchmark
+            -List~BenchmarkResult~ results
+        }
+        class CaesarLabController {
+            -BruteForceAnalyzer analyzer
+            -FrequencyAnalyzer frequencies
+        }
+        class PasswordLabController {
+            -PasswordGenerator generator
+            -StrengthIndicator indicator
+        }
+        class StepperController {
+            -CipherStepper stepper
+            -List~CipherStep~ steps
+        }
+    }
+    namespace model_lab {
+        class BenchmarkAlgorithm {
+            <<interface>>
+            +getName() String
+            +encrypt(data) byte[]
+            +decrypt(data) byte[]
+        }
+        class JceBenchmarkAlgorithm {
+            <<abstract>>
+            #transformation()* String
+            #ivLength()* int
+            #parameters(iv)* AlgorithmParameterSpec
+        }
+        class AesGcmBenchmark
+        class AesCbcBenchmark
+        class ChaCha20Benchmark
+        class BenchmarkCatalog {
+            +all()$ List~BenchmarkAlgorithm~
+        }
+        class BenchmarkRunner {
+            +run(algorithms, data, repetitions, listener) List~BenchmarkResult~
+        }
+        class BenchmarkResult {
+            +getEncryptMBps() double
+            +getDecryptMBps() double
+        }
+        class BenchmarkCsv {
+            +toCsv(results) String
+            +write(results, file)
+        }
+    }
+    namespace model_analysis {
+        class BruteForceAnalyzer {
+            +crack(cipherText) List~Candidate~
+        }
+        class FrequencyAnalyzer {
+            +counts(text) int[]
+            +percentages(text) double[]
+            +chiSquared(text) double
+        }
+        class Candidate {
+            +getShift() int
+            +getText() String
+            +getScore() double
+        }
+        class CipherStepper {
+            +caesar(text, shift) List~CipherStep~
+            +vigenere(text, key) List~CipherStep~
+        }
+        class CipherStep {
+            +getInput() char
+            +getShift() int
+            +getOutput() char
+        }
+    }
+    namespace controller_general {
+        class SettingsController {
+            -AppContext ctx
+        }
+        class HistoryController {
+            -AppContext ctx
+        }
+    }
+    class TutorialDialog {
+        <<utility>>
+        +show(ctx)$
+    }
+    BenchmarkAlgorithm <|.. JceBenchmarkAlgorithm
+    JceBenchmarkAlgorithm <|-- AesGcmBenchmark
+    JceBenchmarkAlgorithm <|-- AesCbcBenchmark
+    JceBenchmarkAlgorithm <|-- ChaCha20Benchmark
+    BenchmarkCatalog ..> BenchmarkAlgorithm : δημιουργεί
+    BenchmarkRunner ..> BenchmarkAlgorithm
+    BenchmarkRunner ..> BenchmarkResult : δημιουργεί
+    BenchmarkCsv ..> BenchmarkResult
+    BenchmarkController --> BenchmarkRunner
+    BenchmarkController ..> BenchmarkCatalog
+    BenchmarkController ..> BenchmarkCsv
+    CaesarLabController --> BruteForceAnalyzer
+    CaesarLabController --> FrequencyAnalyzer
+    BruteForceAnalyzer --> FrequencyAnalyzer
+    BruteForceAnalyzer ..> Candidate : δημιουργεί
+    StepperController --> CipherStepper
+    CipherStepper ..> CipherStep : δημιουργεί
+    SettingsController ..> TutorialDialog
