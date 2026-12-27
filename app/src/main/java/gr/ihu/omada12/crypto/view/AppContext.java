@@ -74,6 +74,7 @@ public class AppContext {
         boolean languageChanged = !i18n.getLocale().getLanguage().equals(settings.getLanguage());
         applyRuntimeSettings();
         if (stage.getScene() != null) new ThemeManager(stage.getScene()).apply(settings);
+        if (navigator != null && !languageChanged) navigator.updateThemeLabel();
         if (languageChanged) {
             i18n = new I18n(settings.getLanguage());
             stage.setTitle(i18n.text("app.title"));
