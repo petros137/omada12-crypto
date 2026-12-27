@@ -1,6 +1,24 @@
-# Π2 — Λίστα ελέγχου πριν από το code freeze (Ε8)
+# Π2 — Λίστα ελέγχου
 
-> **Ενημέρωση Ε10 — 16/12/2026 (τρέχουσα κατάσταση):** Το τελικό **Π2 δεν είναι ακόμη έτοιμο**. [Αναφορά QA Ε10](2.5-metrics/e10-review-2026-12-16.md), [Issue #25](https://github.com/petros137/omada12-crypto/issues/25). Μετά το [PR #23](https://github.com/petros137/omada12-crypto/pull/23) υπάρχει **ψηφιακή υπογραφή Ed25519** στο main. Στο [CI 14/12](https://github.com/petros137/omada12-crypto/actions/runs/49236426113) πέρασαν **79 JUnit tests, 0 failures** (92 production Java source files). Το [PR #24](https://github.com/petros137/omada12-crypto/pull/24) με τελικά διαγράμματα είναι **ανοιχτό χωρίς submitted review**. Λείπουν η πραγματική μέτρηση με MetricsCalculator, τα screenshots 2.6, τα τελικά χειροκίνητα Actual Result/Pass-Fail, το πραγματικό video URL 2.7, το τελικό DOCX/PDF και εγκεκριμένη εγγραφή freeze στο decisions.md. **Δεν έγινε release/tag P2.**
+> **Κατάσταση 27/12/2026:** όλα τα τεκμήρια 2.1–2.7 και το τελικό [`Paradoteo2.pdf`](Paradoteo2.pdf) υπάρχουν στο `main`.
+>
+> | Τεκμήριο | Κατάσταση |
+> |---|---|
+> | 2.1, 2.2 | Τελικά διαγράμματα στο `main` |
+> | 2.3 | Και οι 58 λειτουργίες, 93 JUnit πράσινα στο CI |
+> | 2.4 | 63 TC: 61 Pass, 2 μερικά, 0 Fail ([2.4 § 5](2.4-test-cases.md)) |
+> | 2.5 | Μέτρηση με το MetricsCalculator του μαθήματος ([telikes-metrikes.md](2.5-metrics/telikes-metrikes.md)) |
+> | 2.6 | 26 screenshots ([2.6-screenshots](2.6-screenshots/)) |
+> | 2.7 | https://youtu.be/0usKmNoNjis |
+>
+> **Ανοιχτά για την ομάδα:** καταγραφή στο [`decisions.md`](../decisions.md) του code freeze (#5), της χρήσης AI (#4) και της αλλαγής
+> MoSCoW ([Issue #17](https://github.com/petros137/omada12-crypto/issues/17)), έλεγχος του [Issue #11](https://github.com/petros137/omada12-crypto/issues/11), tag P2.
+>
+> **Ό,τι ακολουθεί είναι ιστορικό** (30/11–16/12) και δεν περιγράφει τη σημερινή κατάσταση.
+
+## Ιστορικό: λίστα πριν από το code freeze (Ε8)
+
+> **Ενημέρωση Ε10 — 16/12/2026:** Το τελικό **Π2 δεν είναι ακόμη έτοιμο**. [Αναφορά QA Ε10](2.5-metrics/e10-review-2026-12-16.md), [Issue #25](https://github.com/petros137/omada12-crypto/issues/25). Μετά το [PR #23](https://github.com/petros137/omada12-crypto/pull/23) υπάρχει **ψηφιακή υπογραφή Ed25519** στο main. Στο [CI 14/12](https://github.com/petros137/omada12-crypto/actions/runs/49236426113) πέρασαν **79 JUnit tests, 0 failures** (92 production Java source files). Το [PR #24](https://github.com/petros137/omada12-crypto/pull/24) με τελικά διαγράμματα είναι **ανοιχτό χωρίς submitted review**. Λείπουν η πραγματική μέτρηση με MetricsCalculator, τα screenshots 2.6, τα τελικά χειροκίνητα Actual Result/Pass-Fail, το πραγματικό video URL 2.7, το τελικό DOCX/PDF και εγκεκριμένη εγγραφή freeze στο decisions.md. **Δεν έγινε release/tag P2.**
 
 > **Ενημέρωση Ε9 — 7/12/2026:** Το υπόλοιπο checklist αποτυπώνει το snapshot **30/11** και δεν πρέπει να διαβαστεί ως σημερινή κατάσταση. Η τρέχουσα αποτύπωση είναι στην [ανάλυση 2.5](2.5-metrics/analysi.md) και στην [πρώτη σύνθεση Π2](Paradoteo2-draft.md). Από την Ε8 έχουν συγχωνευθεί τα PR #18 (αρχεία/PDF), #19 (Secure Vault), #20 (UI-07/08) και #21 (τελικό διάγραμμα κλάσεων). Το τελευταίο CI στις 7/12 μεταγλώττισε 79 Java source files και εκτέλεσε **72 JUnit tests, 0 failures**. Οι ενότητες `model/signature`, `model/stego`, `model/analysis` και `model/lab` δεν βρέθηκαν στο `main`. Τα τελικά μετρικά CSV, screenshots, πραγματικό video, approved freeze και τελικό DOCX/PDF **εξακολουθούν να λείπουν**. Βλέπε [CI run](https://github.com/petros137/omada12-crypto/actions/runs/47821995751).
 
