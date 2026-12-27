@@ -32,6 +32,7 @@ public class AppContext {
     private final VaultSession vaultSession;
     private I18n i18n;
     private Navigator navigator;
+    private FileDialogs fileDialogs;
 
     public AppContext(Stage stage, AppPaths paths) {
         this.stage = stage;
@@ -62,7 +63,10 @@ public class AppContext {
 
     public Dialogs dialogs() { return new Dialogs(stage, i18n); }
 
-    public FileDialogs files() { return new FileDialogs(stage, i18n); }
+    public FileDialogs files() { return fileDialogs != null ? fileDialogs : new FileDialogs(stage, i18n); }
+
+    /** Μόνο για το εργαλείο ελέγχου (tools): αντικαθιστά τα παράθυρα αρχείων του λειτουργικού. */
+    public void setFileDialogs(FileDialogs dialogs) { this.fileDialogs = dialogs; }
 
     /** APP-08: αποθήκευση και άμεση εφαρμογή (θέμα, ιστορικό, αυτόματο κλείδωμα, γλώσσα). */
     public void saveSettings() throws IOException {

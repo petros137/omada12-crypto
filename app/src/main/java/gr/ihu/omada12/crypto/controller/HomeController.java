@@ -9,7 +9,7 @@ import javafx.scene.control.Button;
 
 // Υλοποιεί: APP-01, APP-03, NFR-07
 
-/** Αρχική οθόνη με ενεργή πρόσβαση στις υλοποιημένες ενότητες. */
+/** Αρχική οθόνη (UI-01): οι 6 ενότητες σε «πλακίδια» και η έξοδος, η καθεμία 1 κλικ μακριά. */
 public class HomeController {
     private final AppContext ctx;
 
@@ -22,12 +22,12 @@ public class HomeController {
         this.ctx = ctx;
     }
 
-    /** Οι αντίστοιχες ενότητες ενεργοποιούνται όταν ολοκληρωθούν τα μοντέλα και οι controllers. */
+    /** Όλες οι ενότητες είναι πλέον υλοποιημένες και ενεργές. */
     @FXML private void initialize() {
         signatureTile.setDisable(false);
-        stegoTile.setDisable(true);
-        labTile.setDisable(true);
-        generalTile.setDisable(true);
+        stegoTile.setDisable(false);
+        labTile.setDisable(false);
+        generalTile.setDisable(false);
     }
 
     @FXML private void openEncryption() { ctx.getNavigator().show(Screen.ENCRYPTION); }
@@ -38,15 +38,11 @@ public class HomeController {
 
     @FXML private void openSignature() { ctx.getNavigator().show(Screen.SIGNATURE); }
 
-    @FXML private void openStego() { unavailable(); }
+    @FXML private void openStego() { ctx.getNavigator().show(Screen.STEGO); }
 
-    @FXML private void openLab() { unavailable(); }
+    @FXML private void openLab() { ctx.getNavigator().show(Screen.LAB); }
 
-    @FXML private void openGeneral() { unavailable(); }
-
-    private void unavailable() {
-        ctx.dialogs().info("home.moduleUnavailable");
-    }
+    @FXML private void openGeneral() { ctx.getNavigator().show(Screen.GENERAL); }
 
     @FXML private void exit() {
         if (ExitGuard.confirmExit(ctx)) Platform.exit();
