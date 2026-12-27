@@ -5,8 +5,8 @@ sequenceDiagram
     participant C as FileCryptoController
     participant D as FileDialogs
     participant R as ActionRunner
-    participant S as FileCryptoService
     participant W as AtomicFileWriter
+    participant S as FileCryptoService
     participant E as EncFileHeader
     participant K as KeyDerivation
     participant P as StreamCipherPump
@@ -20,35 +20,43 @@ sequenceDiagram
         C-->>U: «Δώστε κωδικό πρόσβασης.» → βήμα 3
     else έγκυρη επιλογή
         C->>D: save("enc.file.saveTitle", όνομα χωρίς .enc) [βήμα 5]
-        Note over D,S: 5a2 αρχείο υπάρχει → το παράθυρο ζητά επιβεβαίωση αντικατάστασης (APP-05)
+        Note over D,W: 5a2 αρχείο υπάρχει → το παράθυρο ζητά επιβεβαίωση αντικατάστασης (APP-05)
         alt 5a1 ο χρήστης ακυρώνει
             D-->>C: null → η UC τελειώνει χωρίς αλλαγή
         else θέση αποθήκευσης
             D-->>C: target
-            C->>R: run("action.decryptFile", source, work, onSuccess)
-            R->>S: decrypt(source, target, password, progress)
-            S->>W: write(target, body) → προσωρινό .part
-            W->>E: read(in) [βήμα 6]
+            C->>R: run("action.decryptFile", όνομα, work, onSuccess)
+            R->>S: decrypt(source, target, password, listener) [σε νήμα παρασκηνίου]
+            S->>W: write(target, body)
+            W->>W: createTempFile → προσωρινό .part
+            W->>S: body.writeTo(out)
+            S->>E: read(in) [βήμα 6]
             alt 6a1 δεν είναι .enc της εφαρμογής
-                E-->>R: CryptoException("error.notEncFile") → κανένα αρχείο εξόδου
+                E-->>S: CryptoException("error.notEncFile")
+                S-->>W: η εξαίρεση συνεχίζει
+                W->>W: deleteQuietly(.part)
+                W-->>R: η εξαίρεση συνεχίζει
+                R->>C: μήνυμα + ιστορικό: αποτυχία
             else έγκυρη κεφαλίδα
-                W->>K: derive(password, salt) [βήμα 7]
-                W->>P: pump(in, out, cipher, size, progress)
-                loop κάθε κομμάτι 64 KB
+                E-->>S: header (salt)
+                S->>K: derive(password, salt) [βήμα 7]
+                K-->>S: SecretKey
+                S->>P: pump(in, out, cipher, size, listener)
+                loop κάθε κομμάτι, μέχρι το τέλος ή «Ακύρωση»
                     P->>R: listener.onProgress(done, total) → μπάρα προόδου (ENC-10)
-                    opt 7a1 «Ακύρωση»
-                        P-->>W: CryptoException("error.cancelled")
-                        W->>W: deleteQuietly(.part)
-                        R->>C: «Η ενέργεια ακυρώθηκε. Δεν δημιουργήθηκε αρχείο.»
-                    end
                 end
                 P->>P: cipher.doFinal() [βήμα 8, έλεγχος ετικέτας GCM]
-                alt 8a1 λάθος κωδικός ή αλλοιωμένο αρχείο
-                    P-->>W: CryptoException("error.wrongKeyOrCorrupted")
+                alt 7a1 «Ακύρωση» ή 8a1 λάθος κωδικός / αλλοιωμένο αρχείο
+                    P-->>S: CryptoException("error.cancelled" ή "error.wrongKeyOrCorrupted")
+                    S-->>W: η εξαίρεση συνεχίζει
                     W->>W: deleteQuietly(.part)
-                    R->>C: «Λάθος κωδικός/κλειδί ή κατεστραμμένα δεδομένα.» + ιστορικό: αποτυχία
+                    W-->>R: η εξαίρεση συνεχίζει
+                    R->>C: αντίστοιχο μήνυμα, κανένα αρχείο εξόδου + ιστορικό: αποτυχία
                 else σωστός κωδικός
+                    P-->>S: τέλος
+                    S-->>W: τέλος του body
                     W->>W: move(.part, target) [βήμα 9, NFR-05]
+                    W-->>R: επιστροφή μέσω decrypt()
                     R->>C: onSuccess → μήνυμα επιτυχίας + ιστορικό: επιτυχία
                 end
             end
