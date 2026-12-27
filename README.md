@@ -42,11 +42,14 @@ mvn javafx:run
 Κάθε αλλαγή γίνεται σε δικό της branch και μπαίνει στο `main` μόνο με Pull Request και έγκριση.
 Λεπτομέρειες στο [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Κατάσταση τελικής παράδοσης (16/12/2026)
+## Παραδοτέο 2
 
-Η [επιθεώρηση Ε10](docs/P2/2.5-metrics/e10-review-2026-12-16.md) αποτυπώνει το πραγματικό επίπεδο ετοιμότητας. Το τελευταίο [Maven CI](https://github.com/petros137/omada12-crypto/actions/runs/49236426113) εκτέλεσε **79 JUnit tests, 0 failures** (14/12/2026). Αυτό δεν σημαίνει ότι ολοκληρώθηκαν όλες οι λειτουργίες ή η παράδοση.
+Το τελικό έγγραφο είναι το [`docs/P2/Paradoteo2.pdf`](docs/P2/Paradoteo2.pdf). Η πηγή του είναι το
+[`docs/P2/Paradoteo2.html`](docs/P2/Paradoteo2.html) και ξαναφτιάχνεται με `node docs/P2/build-paradoteo2.js` (Microsoft Edge).
 
-- **2.7 Video:** [σενάριο και κατάσταση](docs/P2/2.7-video.md) — **δεν έχει αναρτηθεί ακόμη πραγματικό video URL**. Θα προστεθεί εδώ μόνο μόλις παραδοθεί από τον Απόστολο.
-- **Π2:** [προσχέδιο σύνθεσης](docs/P2/Paradoteo2-draft.md) και [checklist](docs/P2/checklist.md). Το τελικό `Paradoteo2.pdf`, οι πραγματικές μετρικές και τα screenshots βρίσκονται σε εκκρεμότητα, βλ. [Issue #25](https://github.com/petros137/omada12-crypto/issues/25).
-- **Διαγράμματα:** το [PR #24](https://github.com/petros137/omada12-crypto/pull/24) αναμένει review και δεν έχει συγχωνευθεί.
-
+- **2.1, 2.2:** [`docs/P2/2.1-class-diagram`](docs/P2/2.1-class-diagram), [`docs/P2/2.2-sequence`](docs/P2/2.2-sequence)
+- **2.3:** [`app`](app), 122 κλάσεις, και οι 58 λειτουργίες του 1.3
+- **2.4:** [`docs/P2/2.4-test-cases.md`](docs/P2/2.4-test-cases.md): 93 JUnit πράσινα, 63 TC (61 Pass, 2 μερικά, 0 Fail)
+- **2.5:** [`docs/P2/2.5-metrics/telikes-metrikes.md`](docs/P2/2.5-metrics/telikes-metrikes.md), με το MetricsCalculator του μαθήματος
+- **2.6:** [`docs/P2/2.6-screenshots`](docs/P2/2.6-screenshots), 26 εικόνες από την εφαρμογή
+- **2.7 Video:** _εκκρεμεί ο σύνδεσμος YouTube_. Μόλις ανέβει, μπαίνει στο `docs/P2/video-url.txt` και ξαναφτιάχνεται το PDF.

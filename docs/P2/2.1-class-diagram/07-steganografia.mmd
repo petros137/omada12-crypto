@@ -1,0 +1,81 @@
+---
+title: "2.1 (τελικό) · Στεγανογραφία (UI-06)"
+---
+classDiagram
+    direction LR
+    namespace controller_stego {
+        class StegoHideController {
+            -AppContext ctx
+            -StegoService stego
+            -FileSelection coverFile
+            -FileSelection secretFile
+            -Feedback feedback
+        }
+        class StegoRevealController {
+            -AppContext ctx
+            -StegoService stego
+            -FileSelection image
+            -HiddenFile foundFile
+            -Feedback feedback
+        }
+    }
+    namespace model_stego {
+        class StegoService {
+            -LsbCodec codec
+            -PasswordBox box
+            +readImage(file) BufferedImage
+            +freeBytes(image, encrypted) long
+            +bytesOf(text)$ int
+            +hideText(cover, text, password, target) Path
+            +hideFile(cover, secret, password, target) Path
+            +reveal(image, password) RevealedPayload
+        }
+        class LsbCodec {
+            +capacityBytes(width, height)$ long
+            +embed(cover, data) BufferedImage
+            +extract(image, offset, length) byte[]
+        }
+        class StegoFrame {
+            -PayloadKind kind
+            +getBodyLength() int
+            +build(kind, body)$ byte[]
+            +parseHeader(header, capacity)$ StegoFrame
+        }
+        class PayloadKind {
+            <<enumeration>>
+            +getCode() int
+            +isEncrypted() boolean
+            +isFile() boolean
+            +of(file, encrypted)$ PayloadKind
+        }
+        class RevealedPayload {
+            -PayloadKind kind
+            -String text
+            -HiddenFile file
+            +getText() String
+            +getFile() HiddenFile
+        }
+        class HiddenFile {
+            -String name
+            +getData() byte[]
+            +encode() byte[]
+            +decode(bytes)$ HiddenFile
+        }
+        class ImageFormatPolicy {
+            <<utility>>
+            +check(image)$ Support
+            +asPng(target)$ Path
+        }
+    }
+    StegoHideController --> StegoService
+    StegoHideController ..> ImageFormatPolicy
+    StegoRevealController --> StegoService
+    StegoRevealController ..> HiddenFile
+    StegoService *-- LsbCodec
+    StegoService ..> StegoFrame
+    StegoService ..> RevealedPayload : δημιουργεί
+    StegoService ..> HiddenFile
+    StegoService ..> ImageFormatPolicy
+    StegoFrame --> PayloadKind
+    RevealedPayload --> PayloadKind
+    RevealedPayload o-- HiddenFile

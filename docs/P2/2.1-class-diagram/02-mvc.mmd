@@ -49,6 +49,22 @@ classDiagram
             -loadKey()
         }
     }
+    namespace controller_signature {
+        class HashController {
+            -copyA()
+            -compare()
+        }
+        class SigKeysController {
+            -generate()
+            -exportPublic()
+        }
+        class SignController {
+            -sign()
+        }
+        class VerifyController {
+            -verify()
+        }
+    }
     namespace controller_vault {
         class VaultController {
             -clearFilters()
@@ -205,6 +221,22 @@ classDiagram
     TextCryptoController --> AppContext
     TextCryptoController --> Feedback
     TextCryptoController --> ActionRunner
+    HashController --> AppContext
+    HashController --> FileSelection
+    HashController --> Feedback
+    HashController --> ActionRunner
+    SigKeysController --> AppContext
+    SigKeysController --> FileSelection
+    SigKeysController --> Feedback
+    SigKeysController --> ActionRunner
+    SignController --> AppContext
+    SignController --> FileSelection
+    SignController --> Feedback
+    SignController --> ActionRunner
+    VerifyController --> AppContext
+    VerifyController --> FileSelection
+    VerifyController --> Feedback
+    VerifyController --> ActionRunner
     VaultController --> AppContext
     VaultController --> ChoiceFilter
     VaultController --> Feedback
